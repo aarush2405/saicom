@@ -1,0 +1,1680 @@
+{
+  "products": [
+    {
+      "slug": "dome-camera",
+      "name": "DOME Camera",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/dome-camera.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "bullet-camera",
+      "name": "Bullet Camera",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/bullet-camera.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "speed-dome-camera",
+      "name": "Speed Dome Camera",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/speed-dome-camera.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "fish-eye-camera",
+      "name": "Fish Eye Camera",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/fish-eye-camera.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-robot-indoor-camera",
+      "name": "Wi-fi Robot Indoor Camera",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-robot-indoor-camera.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "panoramic-cctv-camera",
+      "name": "Panoramic CCTV Camera",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/panoramic-cctv-camera.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "handheld-thermal-camera",
+      "name": "Handheld Thermal Camera",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/handheld-thermal-camera.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "dvr-system-04-to-32-channel",
+      "name": "DVR System 04 To 32 Channel",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/dvr-system-04-to-32-channel.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "nvr-system-04-to-64-channel",
+      "name": "NVR System 04 To 64 Channel",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/nvr-system-04-to-64-channel.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "nas-box",
+      "name": "NAS Box",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/nas-box.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "mobile-dvr-gps-4g",
+      "name": "Mobile DVR GPS 4g",
+      "category": "CCTV CAMERA",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/mobile-dvr-gps-4g.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "building-intercom-system-with-guard-display",
+      "name": "Building Intercom System with Guard Display",
+      "category": "Building Intercom Security System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/building-intercom-system-with-guard-display.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "link-for-display-unit",
+      "name": "Link for Display Unit",
+      "category": "Building Intercom Security System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/link-for-display-unit.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "video-door-phone-4inch-7inch",
+      "name": "Video Door Phone 4inch 7inch",
+      "category": "Building Intercom Security System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/video-door-phone-4inch-7inch.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "touch-screen-ip-apartment-intercom-solution",
+      "name": "Touch Screen IP Apartment Intercom Solution",
+      "category": "Building Intercom Security System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/touch-screen-ip-apartment-intercom-solution.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "guard-walkie-talkie",
+      "name": "Guard Walkie Talkie",
+      "category": "Building Intercom Security System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/guard-walkie-talkie.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-based-biometric-access-control-system-identification",
+      "name": "Wi-Fi Based Biometric Access Control System Identification",
+      "category": "Access Control System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-based-biometric-access-control-system-identification.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-based-face-access-control-system-identification",
+      "name": "Wi-Fi Based Face Access Control System Identification",
+      "category": "Access Control System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-based-face-access-control-system-identification.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "palm-reader-access-control-system",
+      "name": "Palm Reader Access Control System",
+      "category": "Access Control System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/palm-reader-access-control-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "visitor-management-system",
+      "name": "Visitor Management System",
+      "category": "Access Control System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/visitor-management-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "electronic-main-door-lock",
+      "name": "Electronic Main Door Lock",
+      "category": "Electronic Door Lock",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/electronic-main-door-lock.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "smart-door-lock",
+      "name": "Smart Door Lock",
+      "category": "Electronic Door Lock",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/smart-door-lock.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "face-door-lock",
+      "name": "Face Door Lock",
+      "category": "Electronic Door Lock",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/face-door-lock.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-smart-main-door-lock",
+      "name": "Wi-Fi Smart Main Door Lock",
+      "category": "Electronic Door Lock",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-smart-main-door-lock.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "digital-door-lock",
+      "name": "Digital Door Lock",
+      "category": "Electronic Door Lock",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/digital-door-lock.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "anti-theft-alarm-lock",
+      "name": "Anti-Theft Alarm Lock",
+      "category": "Electronic Door Lock",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/anti-theft-alarm-lock.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "boom-barrier-manual-automatic",
+      "name": "Boom Barrier (Manual/Automatic)",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/boom-barrier-manual-automatic.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "folding-arm-boom-barrier",
+      "name": "Folding Arm Boom Barrier",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/folding-arm-boom-barrier.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "fencing-arm-boom-barrier",
+      "name": "Fencing Arm Boom Barrier",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/fencing-arm-boom-barrier.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "flap-barrier",
+      "name": "Flap Barrier",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/flap-barrier.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "tripod-turnstile",
+      "name": "Tripod Turnstile",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/tripod-turnstile.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "turnstile-single-door",
+      "name": "Turnstile Single Door",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/turnstile-single-door.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "swing-barrier",
+      "name": "Swing Barrier",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/swing-barrier.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "bollard",
+      "name": "Bollard",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/bollard.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "swing-and-sliding-motorized-gate",
+      "name": "Swing & Sliding Motorized Gate",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/swing-and-sliding-motorized-gate.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "uhf-long-range-rfid-reader",
+      "name": "Uhf Long Range Rfid Reader",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/uhf-long-range-rfid-reader.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "door-frame-metal-detector-dfmd",
+      "name": "Door Frame Metal Detector Dfmd",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/door-frame-metal-detector-dfmd.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "thermo-door-frame-metal-detector",
+      "name": "Thermo Door Frame Metal Detector",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/thermo-door-frame-metal-detector.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "x-ray-baggage-scanner-machine",
+      "name": "X-Ray Baggage Scanner Machine",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/x-ray-baggage-scanner-machine.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "guard-tour-patrol-system",
+      "name": "Guard Tour Patrol System",
+      "category": "Gate Security, Safety & Automation Solutions",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/guard-tour-patrol-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "intruder-alarm-system-wired",
+      "name": "Intruder Alarm System (Wired)",
+      "category": "Intrusion Alarm System (Work & Home)",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/intruder-alarm-system-wired.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "intruder-alarm-system-wireless",
+      "name": "Intruder Alarm System (Wireless)",
+      "category": "Intrusion Alarm System (Work & Home)",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/intruder-alarm-system-wireless.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "fire-alarm-system-conventional-type",
+      "name": "Fire Alarm System (Conventional Type)",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/fire-alarm-system-conventional-type.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "fire-alarm-system-addressable-type",
+      "name": "Fire Alarm System (Addressable Type)",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/fire-alarm-system-addressable-type.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "smoke-detector",
+      "name": "Smoke Detector",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/smoke-detector.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "multi-detector",
+      "name": "Multi Detector",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/multi-detector.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "fire-dry-powder-extinguisher",
+      "name": "Fire Dry Powder Extinguisher",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/fire-dry-powder-extinguisher.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "fire-extinguisher-co2",
+      "name": "Fire Extinguisher (Co2)",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/fire-extinguisher-co2.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "modular-clean-agent-fire-extinguisher",
+      "name": "Modular Clean Agent Fire Extinguisher",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/modular-clean-agent-fire-extinguisher.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "automatic-fire-ball-extinguisher",
+      "name": "Automatic Fire Ball Extinguisher",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/automatic-fire-ball-extinguisher.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "automatic-long-life-fire-extinguisher",
+      "name": "Automatic Long Life Fire Extinguisher",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/automatic-long-life-fire-extinguisher.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "fire-hydrant-system",
+      "name": "Fire Hydrant System",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/fire-hydrant-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "fpa-sound-system-voice-evacuation-alarm-system",
+      "name": "FPa Sound System/ Voice Evacuation Alarm System",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/fpa-sound-system-voice-evacuation-alarm-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "speaker-for-pa-system",
+      "name": "Speaker for PA system",
+      "category": "Fire Safety Products",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/speaker-for-pa-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "magnetic-wireless-gps-vehicle-tracker",
+      "name": "Magnetic Wireless GPS Vehicle Tracker",
+      "category": "Gps Tracker",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/magnetic-wireless-gps-vehicle-tracker.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "gps-vehicle-tracking-and-monitoring-device",
+      "name": "GPS Vehicle Tracking & Monitoring Device",
+      "category": "Gps Tracker",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/gps-vehicle-tracking-and-monitoring-device.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "gps-kids-watch-tracking-and-monitoring",
+      "name": "GPS Kids Watch Tracking & Monitoring",
+      "category": "Gps Tracker",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/gps-kids-watch-tracking-and-monitoring.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "key-management-system",
+      "name": "Key Management System",
+      "category": "Smart Key Management System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/key-management-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "biometric-key-management-system",
+      "name": "Biometric Key Management System",
+      "category": "Smart Key Management System",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/biometric-key-management-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "fire-and-emergency-sign-board",
+      "name": "Fire & Emergency Sign Board",
+      "category": "Sign Board",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/fire-and-emergency-sign-board.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "health-and-safety-sign-board",
+      "name": "Health & Safety Sign Board",
+      "category": "Sign Board",
+      "group": "Security Systems",
+      "catalogue": "Catalogue 1",
+      "image": "/products/health-and-safety-sign-board.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "analog-epabx-system",
+      "name": "Analog Epabx System",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/analog-epabx-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "digital-epabx-system",
+      "name": "Digital Epabx System",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/digital-epabx-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "key-phones",
+      "name": "Key Phones",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/key-phones.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "digital-ip-epabx-system",
+      "name": "Digital IP Epabx System",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/digital-ip-epabx-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "audio-video-conferencing-system",
+      "name": "Audio Video Conferencing System",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/audio-video-conferencing-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "voice-logger-usb-based",
+      "name": "Voice Logger (Usb Based)",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/voice-logger-usb-based.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "voice-logger-computer-based",
+      "name": "Voice Logger (Computer Based)",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/voice-logger-computer-based.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "ivr-system",
+      "name": "IVR System",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/ivr-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "ip-phone",
+      "name": "IP Phone",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/ip-phone.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "soft-phone",
+      "name": "Soft Phone",
+      "category": "Telecommunication",
+      "group": "Telecommunication",
+      "catalogue": "Catalogue 1",
+      "image": "/products/soft-phone.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "biometric-time-attendance-systems",
+      "name": "Biometric Time Attendance Systems",
+      "category": "Time Attendance Cum Access Control System",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/biometric-time-attendance-systems.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-biometric-time-attendance-cum-access-control-systems",
+      "name": "Wi-Fi Biometric Time Attendance Cum Access Control Systems",
+      "category": "Time Attendance Cum Access Control System",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-biometric-time-attendance-cum-access-control-systems.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-face-time-attendance-cum-access-control-systems",
+      "name": "Wi-Fi Face Time Attendance Cum Access Control Systems",
+      "category": "Time Attendance Cum Access Control System",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-face-time-attendance-cum-access-control-systems.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "aadhaar-based-biometric",
+      "name": "Aadhaar Based Biometric",
+      "category": "Time Attendance Cum Access Control System",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/aadhaar-based-biometric.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "iris-and-biometric-pos-micro-atm-machine",
+      "name": "Iris & Biometric POS Micro ATM Machine",
+      "category": "Time Attendance Cum Access Control System",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/iris-and-biometric-pos-micro-atm-machine.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "biometric-fingerprint-scanner",
+      "name": "Biometric Fingerprint Scanner",
+      "category": "Time Attendance Cum Access Control System",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/biometric-fingerprint-scanner.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "all-in-one-printers",
+      "name": "All In One Printers",
+      "category": "Printer Copier Scanner",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/all-in-one-printers.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-duplex-printer",
+      "name": "Wi-Fi Duplex Printer",
+      "category": "Printer Copier Scanner",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-duplex-printer.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "passbook-printer",
+      "name": "Passbook Printer",
+      "category": "Printer Copier Scanner",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/passbook-printer.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "business-inkjet-printer",
+      "name": "Business Inkjet Printer",
+      "category": "Printer Copier Scanner",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/business-inkjet-printer.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "robust-a3-device-copier",
+      "name": "Robust A3 Device Copier",
+      "category": "Printer Copier Scanner",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/robust-a3-device-copier.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "pos-printer",
+      "name": "POS Printer",
+      "category": "Printer Copier Scanner",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/pos-printer.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "id-card-printer",
+      "name": "ID card Printer",
+      "category": "Printer Copier Scanner",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/id-card-printer.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "barcode-scanner",
+      "name": "Barcode Scanner",
+      "category": "Printer Copier Scanner",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/barcode-scanner.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "led-display",
+      "name": "LED Display",
+      "category": "Led Monitor & Display Wall",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/led-display.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "led-television-t-v",
+      "name": "Led Television (T.V)",
+      "category": "Led Monitor & Display Wall",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/led-television-t-v.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "interactive-smart-board",
+      "name": "Interactive Smart Board",
+      "category": "Led Monitor & Display Wall",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/interactive-smart-board.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "video-wall",
+      "name": "Video Wall",
+      "category": "Led Monitor & Display Wall",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/video-wall.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "lcd-projector",
+      "name": "LCD Projector",
+      "category": "Projector",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/lcd-projector.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "dlp-projectors",
+      "name": "DLP Projectors",
+      "category": "Projector",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/dlp-projectors.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wall-mounted-instalock-screen",
+      "name": "Wall Mounted Instalock Screen",
+      "category": "Projector",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wall-mounted-instalock-screen.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "av-integration-and-board-room-solutions",
+      "name": "Av Integration And Board Room Solutions",
+      "category": "Audio Video Solutions",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/av-integration-and-board-room-solutions.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "complete-home-theatre-solution",
+      "name": "Complete Home Theatre Solution",
+      "category": "Audio Video Solutions",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/complete-home-theatre-solution.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-home-automation-system",
+      "name": "Wi-Fi Home Automation System",
+      "category": "Home Automation",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-home-automation-system.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "small-safe-lockers-home-and-office",
+      "name": "Small Safe/ Lockers (Home & Office)",
+      "category": "Electronic Safes & Lockers",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/small-safe-lockers-home-and-office.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "biometric-safe-lockers-home-and-office",
+      "name": "Biometric Safe/Lockers (Home & Office)",
+      "category": "Electronic Safes & Lockers",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/biometric-safe-lockers-home-and-office.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "automatic-paper-shredder-strip-cross-and-micro-cut",
+      "name": "Automatic Paper Shredder (Strip/Cross & Micro Cut)",
+      "category": "Paper Shredders",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/automatic-paper-shredder-strip-cross-and-micro-cut.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "paper-plastic-cards-shredders",
+      "name": "Paper- Plastic Cards Shredders",
+      "category": "Paper Shredders",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/paper-plastic-cards-shredders.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "currency-counting-machine-with-fake-note-detector",
+      "name": "Currency Counting Machine With Fake Note Detector",
+      "category": "Currency (Note) Counting Machine",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/currency-counting-machine-with-fake-note-detector.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "table-top-bundle-note-counting-machine",
+      "name": "Table Top Bundle Note Counting Machine",
+      "category": "Currency (Note) Counting Machine",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/table-top-bundle-note-counting-machine.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "floor-top-bundle-note-counting-machine",
+      "name": "Floor Top Bundle Note Counting Machine",
+      "category": "Currency (Note) Counting Machine",
+      "group": "Work And Home Electronic Equipment's & Solutions",
+      "catalogue": "Catalogue 1",
+      "image": "/products/floor-top-bundle-note-counting-machine.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-routers",
+      "name": "Wi-Fi Routers",
+      "category": "IT Product & Solution",
+      "group": "IT Product & Solution",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-routers.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-range-extender",
+      "name": "Wi-Fi Range Extender",
+      "category": "IT Product & Solution",
+      "group": "IT Product & Solution",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-range-extender.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "wi-fi-access-point",
+      "name": "Wi-Fi Access Point",
+      "category": "IT Product & Solution",
+      "group": "IT Product & Solution",
+      "catalogue": "Catalogue 1",
+      "image": "/products/wi-fi-access-point.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "network-switches",
+      "name": "Network Switches",
+      "category": "IT Product & Solution",
+      "group": "IT Product & Solution",
+      "catalogue": "Catalogue 1",
+      "image": "/products/network-switches.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "desktop-computer-and-laptop",
+      "name": "Desktop Computer & Laptop",
+      "category": "IT Product & Solution",
+      "group": "IT Product & Solution",
+      "catalogue": "Catalogue 1",
+      "image": "/products/desktop-computer-and-laptop.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "server-rack",
+      "name": "Server Rack",
+      "category": "IT Product & Solution",
+      "group": "IT Product & Solution",
+      "catalogue": "Catalogue 1",
+      "image": "/products/server-rack.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "computer-internal-hard-disk",
+      "name": "Computer Internal Hard Disk",
+      "category": "IT Product & Solution",
+      "group": "IT Product & Solution",
+      "catalogue": "Catalogue 1",
+      "image": "/products/computer-internal-hard-disk.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "surveillance-internal-hard-disk",
+      "name": "Surveillance Internal Hard Disk",
+      "category": "IT Product & Solution",
+      "group": "IT Product & Solution",
+      "catalogue": "Catalogue 1",
+      "image": "/products/surveillance-internal-hard-disk.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "external-hard-drive",
+      "name": "External Hard Drive",
+      "category": "IT Product & Solution",
+      "group": "IT Product & Solution",
+      "catalogue": "Catalogue 1",
+      "image": "/products/external-hard-drive.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "private-parking-guard",
+      "name": "Private Parking Guard",
+      "category": "Car Parking & Car Safety Solution",
+      "group": "Car Parking & Car Safety Solution",
+      "catalogue": "Catalogue 2",
+      "image": "/products/private-parking-guard.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "complete-intelligent-car-parking-solution",
+      "name": "Complete Intelligent Car Parking Solution",
+      "category": "Car Parking & Car Safety Solution",
+      "group": "Car Parking & Car Safety Solution",
+      "catalogue": "Catalogue 2",
+      "image": "/products/complete-intelligent-car-parking-solution.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "gps-car-tracker-and-monitoring",
+      "name": "Gps Car Tracker & Monitoring",
+      "category": "Car Parking & Car Safety Solution",
+      "group": "Car Parking & Car Safety Solution",
+      "catalogue": "Catalogue 2",
+      "image": "/products/gps-car-tracker-and-monitoring.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "dash-cam-car-dvr",
+      "name": "Dash Cam Car DVR",
+      "category": "Car Parking & Car Safety Solution",
+      "group": "Car Parking & Car Safety Solution",
+      "catalogue": "Catalogue 2",
+      "image": "/products/dash-cam-car-dvr.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "pvc-speed-breaker",
+      "name": "PVC Speed Breaker",
+      "category": "Car Parking & Car Safety Solution",
+      "group": "Car Parking & Car Safety Solution",
+      "catalogue": "Catalogue 2",
+      "image": "/products/pvc-speed-breaker.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "car-park-pillar-protector",
+      "name": "Car Park Pillar Protector",
+      "category": "Car Parking & Car Safety Solution",
+      "group": "Car Parking & Car Safety Solution",
+      "catalogue": "Catalogue 2",
+      "image": "/products/car-park-pillar-protector.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "automotive-anti-theft-lock",
+      "name": "Automotive Anti-Theft Lock",
+      "category": "Car Parking & Car Safety Solution",
+      "group": "Car Parking & Car Safety Solution",
+      "catalogue": "Catalogue 2",
+      "image": "/products/automotive-anti-theft-lock.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "led-lights-outdoor-flood-light",
+      "name": "Led Lights (Outdoor) - Flood Light",
+      "category": "Electrical Products",
+      "group": "Electrical Products",
+      "catalogue": "Catalogue 2",
+      "image": "/products/led-lights-outdoor-flood-light.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "led-lights-outdoor-street-light",
+      "name": "Led Lights (Outdoor) - Street Light",
+      "category": "Electrical Products",
+      "group": "Electrical Products",
+      "catalogue": "Catalogue 2",
+      "image": "/products/led-lights-outdoor-street-light.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "emergency-rechargeable-light",
+      "name": "Emergency Rechargeable Light",
+      "category": "Electrical Products",
+      "group": "Electrical Products",
+      "catalogue": "Catalogue 2",
+      "image": "/products/emergency-rechargeable-light.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "ups-invertors-voltage-protection-units",
+      "name": "Ups, Invertors, Voltage Protection Units",
+      "category": "Electrical Products",
+      "group": "Electrical Products",
+      "catalogue": "Catalogue 2",
+      "image": "/products/ups-invertors-voltage-protection-units.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "field-staff-tracking-and-attendance-software-and-app",
+      "name": "Field Staff Tracking & Attendance Software & App",
+      "category": "Software & Mobile Apps",
+      "group": "Software & Apps",
+      "catalogue": "Catalogue 2",
+      "image": "/products/field-staff-tracking-and-attendance-software-and-app.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "payroll-software",
+      "name": "Payroll Software",
+      "category": "Software & Mobile Apps",
+      "group": "Software & Apps",
+      "catalogue": "Catalogue 2",
+      "image": "/products/payroll-software.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "visitor-management-software-and-app",
+      "name": "Visitor Management Software & App",
+      "category": "Software & Mobile Apps",
+      "group": "Software & Apps",
+      "catalogue": "Catalogue 2",
+      "image": "/products/visitor-management-software-and-app.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "antivirus-software",
+      "name": "Antivirus Software",
+      "category": "Software & Mobile Apps",
+      "group": "Software & Apps",
+      "catalogue": "Catalogue 2",
+      "image": "/products/antivirus-software.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "artificial-intelligence-ai-software",
+      "name": "Artificial-Intelligence (Ai) Software",
+      "category": "Software & Mobile Apps",
+      "group": "Software & Apps",
+      "catalogue": "Catalogue 2",
+      "image": "/products/artificial-intelligence-ai-software.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "video-analytic-software",
+      "name": "Video Analytic Software",
+      "category": "Software & Mobile Apps",
+      "group": "Software & Apps",
+      "catalogue": "Catalogue 2",
+      "image": "/products/video-analytic-software.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "ink-toner-cartridge",
+      "name": "Ink Toner Cartridge",
+      "category": "Accessories & Consumable",
+      "group": "Accessories & Consumable",
+      "catalogue": "Catalogue 2",
+      "image": "/products/ink-toner-cartridge.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "id-cards-and-card-holder",
+      "name": "Id Cards & Card Holder",
+      "category": "Accessories & Consumable",
+      "group": "Accessories & Consumable",
+      "catalogue": "Catalogue 2",
+      "image": "/products/id-cards-and-card-holder.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "power-adapter-and-charger",
+      "name": "Power Adapter & Charger",
+      "category": "Accessories & Consumable",
+      "group": "Accessories & Consumable",
+      "catalogue": "Catalogue 2",
+      "image": "/products/power-adapter-and-charger.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "hdmi-vga-power-cable",
+      "name": "HDMI/VGA/Power Cable",
+      "category": "Accessories & Consumable",
+      "group": "Accessories & Consumable",
+      "catalogue": "Catalogue 2",
+      "image": "/products/hdmi-vga-power-cable.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "analog-telephone-cordless-phone",
+      "name": "Analog Telephone / Cordless Phone",
+      "category": "Accessories & Consumable",
+      "group": "Accessories & Consumable",
+      "catalogue": "Catalogue 2",
+      "image": "/products/analog-telephone-cordless-phone.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "battery",
+      "name": "Battery",
+      "category": "Accessories & Consumable",
+      "group": "Accessories & Consumable",
+      "catalogue": "Catalogue 2",
+      "image": "/products/battery.jpg",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "slug": "annual-maintenance-contract-type-comprehensive",
+      "name": "Annual Maintenance Contract – Type Comprehensive",
+      "category": "Accessories & Consumable (labeled in HTML)",
+      "group": "Services",
+      "catalogue": "Catalogue 2",
+      "image": null
+    },
+    {
+      "slug": "annual-maintenance-contract-type-non-comprehensive",
+      "name": "Annual Maintenance Contract – Type Non-Comprehensive",
+      "category": "Accessories & Consumable (labeled in HTML)",
+      "group": "Services",
+      "catalogue": "Catalogue 2",
+      "image": null
+    },
+    {
+      "slug": "systems-on-rent",
+      "name": "Systems on Rent",
+      "category": "Accessories & Consumable (labeled in HTML)",
+      "group": "Services",
+      "catalogue": "Catalogue 2",
+      "image": null
+    }
+  ],
+  "brands": [
+    {
+      "slug": "d-link",
+      "name": "D-Link",
+      "logo": "/brands/d-link.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "hikvision",
+      "name": "Hikvision",
+      "logo": "/brands/hikvision.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "cp-plus",
+      "name": "CP Plus",
+      "logo": "/brands/cp-plus.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "trueview",
+      "name": "Trueview",
+      "logo": "/brands/trueview.png",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "securico",
+      "name": "Securico",
+      "logo": "/brands/securico.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "honeywell",
+      "name": "Honeywell",
+      "logo": "/brands/honeywell.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "commax",
+      "name": "Commax",
+      "logo": "/brands/commax.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "dahua-technology",
+      "name": "Dahua Technology",
+      "logo": "/brands/dahua-technology.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "tp-link",
+      "name": "TP-Link",
+      "logo": "/brands/tp-link.png",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "essl",
+      "name": "eSSL",
+      "logo": "/brands/essl.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "biomax",
+      "name": "BioMax",
+      "logo": "/brands/biomax.png",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "secureye",
+      "name": "Secureye",
+      "logo": "/brands/secureye.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "seagate",
+      "name": "Seagate",
+      "logo": "/brands/seagate.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "mx",
+      "name": "MX",
+      "logo": "/brands/mx.png",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "beetel",
+      "name": "Beetel",
+      "logo": "/brands/beetel.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "panasonic",
+      "name": "Panasonic",
+      "logo": "/brands/panasonic.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "crystal",
+      "name": "Crystal",
+      "logo": "/brands/crystal.png",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "syntel",
+      "name": "Syntel",
+      "logo": "/brands/syntel.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "matrix",
+      "name": "Matrix",
+      "logo": "/brands/matrix.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "nec",
+      "name": "NEC",
+      "logo": "/brands/nec.png",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "morley-ias-by-honeywell",
+      "name": "Morley-IAS by Honeywell",
+      "logo": "/brands/morley-ias-by-honeywell.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "ravel",
+      "name": "Ravel",
+      "logo": "/brands/ravel.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "optex",
+      "name": "Optex",
+      "logo": "/brands/optex.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "rosslare",
+      "name": "Rosslare",
+      "logo": "/brands/rosslare.png",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "tyco-security-products",
+      "name": "Tyco Security Products",
+      "logo": "/brands/tyco-security-products.png",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "came",
+      "name": "CAME",
+      "logo": "/brands/came.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "bosch",
+      "name": "Bosch",
+      "logo": "/brands/bosch.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "grandstream",
+      "name": "Grandstream",
+      "logo": "/brands/grandstream.jpg",
+      "width": 225,
+      "height": 225
+    }
+  ],
+  "clients": [
+    {
+      "slug": "maharashtra-forest-department",
+      "name": "Maharashtra Forest Department",
+      "logo": "/clients/maharashtra-forest-department.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "m-h-marathi-high-school",
+      "name": "M.H. Marathi High School",
+      "logo": "/clients/m-h-marathi-high-school.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "iot",
+      "name": "IOT",
+      "logo": "/clients/iot.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "bank-of-baroda",
+      "name": "Bank of Baroda",
+      "logo": "/clients/bank-of-baroda.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "icmr-niih",
+      "name": "ICMR – NIIH",
+      "logo": "/clients/icmr-niih.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "federal-bank",
+      "name": "Federal Bank",
+      "logo": "/clients/federal-bank.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "mumbai-district-central-co-operative-bank",
+      "name": "Mumbai District Central Co-operative Bank",
+      "logo": "/clients/mumbai-district-central-co-operative-bank.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "tjsb-sahakari-bank",
+      "name": "TJSB Sahakari Bank",
+      "logo": "/clients/tjsb-sahakari-bank.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "jp-infra",
+      "name": "JP Infra",
+      "logo": "/clients/jp-infra.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "mahavitaran",
+      "name": "Mahavitaran",
+      "logo": "/clients/mahavitaran.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "shivajirao-s-jondhale-educational-group",
+      "name": "Shivajirao S. Jondhale Educational Group",
+      "logo": "/clients/shivajirao-s-jondhale-educational-group.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "corporation-bank",
+      "name": "Corporation Bank",
+      "logo": "/clients/corporation-bank.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "union-bank-of-india",
+      "name": "Union Bank of India",
+      "logo": "/clients/union-bank-of-india.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "cambridge",
+      "name": "Cambridge",
+      "logo": "/clients/cambridge.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "ach-cf",
+      "name": "ACH CF",
+      "logo": "/clients/ach-cf.jpg",
+      "width": 225,
+      "height": 225
+    },
+    {
+      "slug": "kishore-namit-kapoor-acting-institute",
+      "name": "Kishore Namit Kapoor Acting Institute",
+      "logo": "/clients/kishore-namit-kapoor-acting-institute.jpg",
+      "width": 225,
+      "height": 225
+    }
+  ]
+}
