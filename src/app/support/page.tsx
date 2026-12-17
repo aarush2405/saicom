@@ -1,48 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Clock, Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { contact } from "@/content/site";
-import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/layout/page-hero";
-import { CtaBand } from "@/components/ui/cta-band";
+import { ButtonLink } from "@/components/ui/button";
 import { Faq } from "@/components/ui/faq";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
-import { TextReveal } from "@/components/motion/text-reveal";
+import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
   title: "Support",
-  description: `Report a fault or reach the Saicom Technologies service desk on ${contact.phone}, WhatsApp or ${contact.email}. ${contact.hours}.`,
+  description: `Report a fault to Saicom Technologies on ${contact.phone}, by WhatsApp or at ${contact.email}. ${contact.hours}.`,
   alternates: { canonical: "/support" },
 };
 
-const CHANNELS = [
-  {
-    label: "Telephone",
-    detail: contact.phone,
-    href: contact.phoneHref,
-    note: "Fastest during business hours.",
-    icon: Phone,
-  },
-  {
-    label: "WhatsApp",
-    detail: "Message the service desk",
-    href: contact.whatsappHref,
-    note: "Send photographs of the fault or the panel display.",
-    icon: MessageCircle,
-    external: true,
-  },
-  {
-    label: "Email",
-    detail: contact.email,
-    href: contact.emailHref,
-    note: "Best for anything with an attachment or a purchase order.",
-    icon: Mail,
-  },
-];
-
 const PREPARE = [
   "Site name and address as it appears on your invoice or contract",
-  "What the system is — recorder, panel, barrier, reader, EPABX",
+  "What the system is: a recorder, panel, barrier, reader or EPABX",
   "Make and model if it is on the label",
   "What it is doing, and when it started",
   "Any error text or LED pattern on the panel or recorder display",
@@ -63,7 +36,7 @@ const FAQS = [
   {
     question: "My cameras are recording but I cannot view them remotely.",
     answer:
-      "That is almost always a network change rather than a fault in the recorder — a new router, a changed broadband connection, or an ISP that has moved you behind carrier-grade NAT. Tell us what changed on the connection and we can usually resolve it without a site visit.",
+      "That is almost always a network change rather than a fault in the recorder, a new router, a changed broadband connection, or an ISP that has moved you behind carrier-grade NAT. Tell us what changed on the connection and we can usually resolve it without a site visit.",
   },
   {
     question: "The fire panel is showing a fault but there is no fire.",
@@ -78,7 +51,7 @@ const FAQS = [
   {
     question: "Do you supply spares for older equipment?",
     answer:
-      "Where the manufacturer still produces them, yes — we source through the official channel because we hold direct partnerships. Where a product is genuinely end-of-life we will tell you and propose the nearest current equivalent.",
+      "Where the manufacturer still makes them, yes. Where a product has been discontinued we will say so and suggest the nearest current equivalent.",
   },
 ];
 
@@ -86,141 +59,54 @@ export default function SupportPage() {
   return (
     <>
       <PageHero
-        eyebrow="Support"
-        lines={["Something not", "working?"]}
-        lede="Tell us the site and what it is doing. Most faults are diagnosed on the phone, and a good number are resolved without a visit."
-        breadcrumb={{ trail: [{ label: "Home", href: "/" }], current: "Support" }}
+        title="Support"
+        lede="Call during office hours, or send a photo of the fault on WhatsApp. A picture of the panel or recorder screen helps most."
       >
-        <Reveal delay={0.45}>
-          <p className="mt-12 inline-flex items-center gap-2.5 rounded-full border border-white/20 px-5 py-3 text-[0.875rem] text-white/70">
-            <Clock className="size-4 text-gold" aria-hidden />
-            {contact.hours}
-          </p>
-        </Reveal>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <ButtonLink variant="invert" href={contact.phoneHref} className="tabular-nums">
+            <Phone className="size-5" strokeWidth={1.5} aria-hidden />
+            {contact.phone}
+          </ButtonLink>
+          <ButtonLink href={contact.whatsappHref} variant="outline-invert">
+            <MessageCircle className="size-5" strokeWidth={1.5} aria-hidden />
+            WhatsApp
+          </ButtonLink>
+          <ButtonLink href={contact.emailHref} variant="outline-invert">
+            <Mail className="size-5" strokeWidth={1.5} aria-hidden />
+            {contact.email}
+          </ButtonLink>
+        </div>
+        <p className="mt-4 text-white/80">{contact.hours}</p>
       </PageHero>
 
-      {/* Channels */}
-      <section className="bg-paper py-[clamp(5rem,10vw,9rem)]">
-        <Container size="wide">
-          <Reveal className="flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-gold" />
-            <span className="type-eyebrow text-gold-deep">Reach the service desk</span>
-          </Reveal>
+      <Section title="Have this ready">
+        <ol className="max-w-3xl divide-y border-y">
+          {PREPARE.map((item, index) => (
+            <li key={item} className="flex gap-4 py-4">
+              <span className="font-mono text-sm leading-7 text-ink-3">{index + 1}</span>
+              {item}
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 max-w-2xl text-ink-2">
+          Please do not send passwords or camera logins by email or WhatsApp.
+        </p>
+      </Section>
 
-          <RevealGroup step={0.06} className="mt-12 grid gap-4 md:grid-cols-3">
-            {CHANNELS.map((channel) => {
-              const Icon = channel.icon;
-              return (
-                <RevealItem key={channel.label}>
-                  <a
-                    href={channel.href}
-                    {...(channel.external
-                      ? { target: "_blank", rel: "noreferrer noopener" }
-                      : {})}
-                    className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-paper p-8 transition-[transform,box-shadow,border-color] duration-700 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-transparent hover:shadow-[var(--shadow-lifted)]"
-                  >
-                    <span className="flex items-start justify-between">
-                      <span className="inline-flex size-11 items-center justify-center rounded-full bg-gold/12 text-gold-deep">
-                        <Icon className="size-5" strokeWidth={1.5} aria-hidden />
-                      </span>
-                      <ArrowUpRight
-                        className="size-4 text-ink-300 opacity-0 transition-all duration-500 group-hover:text-gold-deep group-hover:opacity-100"
-                        aria-hidden
-                      />
-                    </span>
-                    <h2 className="type-eyebrow mt-8 text-ink-300">{channel.label}</h2>
-                    <p className="mt-2 font-display text-[1.375rem] font-light leading-tight text-ink">
-                      {channel.detail}
-                    </p>
-                    <p className="mt-4 flex-1 text-[0.8125rem] leading-relaxed text-ink-400">
-                      {channel.note}
-                    </p>
-                  </a>
-                </RevealItem>
-              );
-            })}
-          </RevealGroup>
-        </Container>
-      </section>
-
-      {/* What to have ready */}
-      <section className="bg-paper-tint py-[clamp(5rem,10vw,9rem)]">
-        <Container size="wide">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <Reveal className="flex items-center gap-3">
-                <span aria-hidden className="h-px w-8 bg-gold" />
-                <span className="type-eyebrow text-gold-deep">Before you call</span>
-              </Reveal>
-              <TextReveal
-                as="h2"
-                lines={["Six things that", "save a site visit."]}
-                delay={0.06}
-                className="type-display mt-6 text-[length:var(--text-display-sm)] text-ink"
-              />
-              <Reveal delay={0.16}>
-                <p className="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-ink-400">
-                  Have these to hand and we can usually tell you on the call whether it is
-                  a setting, a network change or a genuine hardware fault.
-                </p>
-              </Reveal>
-            </div>
-
-            <RevealGroup step={0.05} className="lg:col-span-7">
-              {PREPARE.map((item, index) => (
-                <RevealItem
-                  key={item}
-                  className="flex items-start gap-5 border-b border-line py-5 first:border-t"
-                >
-                  <span className="type-eyebrow shrink-0 pt-1 text-ink-300">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-[0.9375rem] leading-relaxed text-ink-600">
-                    {item}
-                  </span>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
-        </Container>
-      </section>
-
-      {/* FAQs */}
-      <section className="bg-paper py-[clamp(5rem,10vw,9rem)]">
-        <Container size="default">
-          <Reveal className="flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-gold" />
-            <span className="type-eyebrow text-gold-deep">Support questions</span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <Faq items={FAQS} className="mt-12" />
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <p className="mt-10 text-[0.875rem] leading-relaxed text-ink-400">
-              Not under contract yet?{" "}
-              <Link href="/services/amc" className="text-ink underline underline-offset-4">
-                Annual Maintenance Contracts
-              </Link>{" "}
-              cover scheduled service and breakdown attendance, or you can{" "}
-              <Link
-                href="/services/maintenance"
-                className="text-ink underline underline-offset-4"
-              >
-                book a call-basis visit
-              </Link>
-              .
-            </p>
-          </Reveal>
-        </Container>
-      </section>
-
-      <CtaBand
-        lines={["Still not resolved?", "Book an engineer."]}
-        lede="Tell us the site and the fault. We will confirm what your contract covers and schedule attendance."
-        primary={{ label: "Report a fault", href: "/contact?intent=support" }}
-        secondary={{ label: "About AMC", href: "/services/amc" }}
-      />
+      <Section tone="mist" title="Common questions">
+        <Faq items={FAQS} />
+        <p className="mt-8 text-ink-2">
+          No contract yet? Read about{" "}
+          <Link href="/services/amc" className="link">
+            annual maintenance contracts
+          </Link>{" "}
+          or{" "}
+          <Link href="/services/maintenance" className="link">
+            call-basis visits
+          </Link>
+          .
+        </p>
+      </Section>
     </>
   );
 }

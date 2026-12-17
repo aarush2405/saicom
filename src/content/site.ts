@@ -13,18 +13,20 @@ export const site = {
   shortName: "Saicom",
   /** Update before deploy — drives canonical URLs, sitemap and OG tags. */
   url: "https://www.saicom.co.in",
-  tagline: "Engineering Secure Futures.",
+  tagline: "Security, fire and telecom systems in Mumbai",
   description:
-    "Premium surveillance, automation and infrastructure solutions trusted by enterprises across India.",
+    "Saicom Technologies supplies, installs and maintains CCTV, fire alarm, access control, gate automation, networking and EPABX systems from its office in Mulund East, Mumbai.",
   /** Strapline carried on the current site's contact page. */
   descriptor:
     "Electronic Security & Products, Office – Home Automation & Telecom Systems",
   /** Verbatim from the existing site. */
   motto: ["Security is our responsibility", "Customer satisfaction is our motto"],
-  /** Per the company's IndiaMART profile (GST-verified listing). */
+  /**
+   * Per the IndiaMART profile, and consistent with the client's own "21 years".
+   * TODO(client): Justdial lists 2000. Confirm the year.
+   */
   foundedYear: 2005,
   legalStatus: "Proprietorship",
-  proprietor: "R. Nalavade",
   /** MSME and BNI marks are carried on the current site's footer. */
   registrations: ["MSME registered", "BNI member"],
 } as const;
@@ -64,7 +66,7 @@ export type NavGroup = {
   children?: NavLink[];
 };
 
-/** Full architecture from the PRD (§6). Routes beyond `/` are stubs for now. */
+/** Header navigation. Every child is shown on phones as well as desktop. */
 export const navigation: NavGroup[] = [
   {
     label: "Solutions",
@@ -107,7 +109,7 @@ export const navigation: NavGroup[] = [
       { label: "Retail", href: "/industries/retail" },
       { label: "Government", href: "/industries/government" },
       { label: "Hospitality", href: "/industries/hospitality" },
-      { label: "Data Centers", href: "/industries/data-centers" },
+      { label: "Data centres", href: "/industries/data-centers" },
     ],
   },
   {
@@ -122,7 +124,7 @@ export const navigation: NavGroup[] = [
       { label: "Support", href: "/support" },
     ],
   },
-  { label: "Projects", href: "/projects" },
+  { label: "Clients", href: "/projects" },
   { label: "About", href: "/about" },
 ];
 
@@ -137,6 +139,8 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: "Gate Automation", href: "/solutions/gate-automation" },
       { label: "Networking & IT", href: "/solutions/networking" },
       { label: "Automation", href: "/solutions/automation" },
+      { label: "Attendance", href: "/solutions/attendance" },
+      { label: "EPABX & Telecom", href: "/solutions/telecom" },
     ],
   },
   {
@@ -155,6 +159,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Installation", href: "/services/installation" },
       { label: "AMC", href: "/services/amc" },
+      { label: "Maintenance", href: "/services/maintenance" },
       { label: "Rentals", href: "/services/rentals" },
       { label: "Buyback", href: "/services/buyback" },
       { label: "Support", href: "/support" },
@@ -164,9 +169,8 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Projects", href: "/projects" },
+      { label: "Clients", href: "/projects" },
       { label: "Industries", href: "/industries" },
-      { label: "Blog", href: "/blog" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
     ],

@@ -1,4 +1,6 @@
 import generated from "./_generated.json";
+import shelf from "./_shelf.json";
+import { departments } from "./departments";
 
 /**
  * Product catalogue — 137 products across 9 groups, migrated from the client's
@@ -62,9 +64,15 @@ const GROUP_SHORT: Record<string, string> = {
   Services: "AMC & Rentals",
 };
 
-/** The workbook labels these three under the previous group's heading. */
+/**
+ * Display labels only. The first is filed under the wrong heading in the
+ * workbook; the rest fix capitals.
+ */
 const CATEGORY_OVERRIDES: Record<string, string> = {
   "Accessories & Consumable (labeled in HTML)": "Service Plans",
+  "CCTV CAMERA": "CCTV Cameras",
+  "Led Monitor & Display Wall": "LED Monitor & Display Wall",
+  "Gps Tracker": "GPS Tracker",
 };
 
 export const categoryLabel = (product: Product) =>
@@ -154,3 +162,31 @@ const FEATURED_SLUGS = [
 export const featuredProducts = FEATURED_SLUGS.map(getProduct).filter(
   (product): product is Product => Boolean(product),
 );
+
+/* ---- Shelves on /products ---- */
+
+type Size = [width: number, height: number];
+const sizes = shelf.sizes as unknown as Record<string, Size>;
+const cuts = shelf.cuts as unknown as Record<string, Size>;
+
+/** Photo trimmed to the product itself, so that it stands on the shelf. */
+export const shelfPhoto = (slug: string) =>
+  sizes[slug] && { src: `/shelf/${slug}.webp`, width: sizes[slug][0], height: sizes[slug][1] };
+/** Photo with the background removed, for the display at the top. */
+export const cutOut = (slug: string) =>
+  cuts[slug] && { src: `/shelf/cut/${slug}.webp`, width: cuts[slug][0], height: cuts[slug][1] };
+
+export const shelves = departments.map((department) => {
+  const { first, last = [], categories } = department;
+  const rank = ({ slug }: Product) => {
+    const at = first.indexOf(slug);
+    return at >= 0 ? at : last.includes(slug) ? 100 : 50;
+  };
+  return {
+    ...department,
+    products: products.filter((p) => categories.includes(p.category)).sort((a, b) => rank(a) - rank(b)),
+  };
+});
+
+/** Maintenance and rental, which have no photo and are not goods. */
+export const servicePlans = products.filter((p) => p.group === "Services");

@@ -1,120 +1,176 @@
 "use client";
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { ArrowRight, Mail, MessageCircle } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { Mail, MessageCircle } from "lucide-react";
 import { contact } from "@/content/site";
+import { departments } from "@/content/departments";
+import { services } from "@/content/services";
 import { solutions } from "@/content/solutions";
+import { buttonStyles } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 /**
- * Enquiry form.
+ * Enquiry form. There is no server endpoint: a valid form becomes a message the
+ * visitor sends from their own WhatsApp or email, so nothing is stored here.
  *
- * There is no server endpoint yet, so rather than pretend to submit, a valid
- * form composes the enquiry and hands it to WhatsApp or email — both of which
- * the business already monitors. Nothing is silently dropped.
- *
- * TODO(client): when a mail service and CRM are chosen, replace `onSubmit` with
- * a server action. The PRD (§24) also requires reCAPTCHA and rate limiting on
- * that endpoint; the honeypot below is a first line, not a substitute.
+ * If an endpoint is added later it must repeat every check below on the server
+ * and add rate limiting. Checks in the browser protect nobody.
  */
 
-const schema = z.object({
-  name: z.string().min(2, "Please enter your name"),
-  organisation: z.string().optional(),
-  phone: z
-    .string()
-    .min(8, "Please enter a contactable phone number")
-    .regex(/^[0-9+\-\s()]+$/, "Digits, spaces and + only"),
-  email: z.string().email("Please enter a valid email address"),
-  interest: z.string().min(1, "Please choose one"),
-  location: z.string().optional(),
-  message: z.string().min(10, "A sentence or two about the site helps us prepare"),
-  /** Honeypot — real users never see this, bots fill it. */
-  website: z.string().max(0).optional(),
-});
+const LIMITS = { name: 80, phone: 20, email: 120, location: 120, message: 1000 } as const;
+type Field = keyof typeof LIMITS | "interest";
+type Values = Record<Field, string>;
+type Errors = Partial<Record<Field, string>>;
 
-type FormValues = z.infer<typeof schema>;
+const EMPTY: Values = { name: "", phone: "", email: "", interest: "", location: "", message: "" };
 
-const INTERESTS = [
-  ...solutions.map((s) => s.title),
-  "Annual Maintenance Contract",
-  "Rental",
-  "Buyback / Exchange",
-  "Something else",
-];
+/** Links may only choose from these. Any other value in the address is ignored. */
+const INTERESTS = new Map<string, string>(
+  [...solutions, ...services].map((item) => [item.slug, item.title]),
+);
+const DEPARTMENTS = new Map(departments.map(({ slug, title }) => [slug, title]));
+const INTENTS = new Map([
+  ["survey", "I would like to arrange a survey."],
+  ["references", "Have you worked on a building like ours? "],
+]);
 
-export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
-  const [composed, setComposed] = useState<string | null>(null);
+/** Single line, no control or direction-changing characters, within the limit. */
+const clean = (value: string, limit: number) =>
+  value.replace(/[\p{Cc}\p{Cf}\s]+/gu, " ").trim().slice(0, limit);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
-    resolver: zodResolver(schema),
-    defaultValues: { interest: defaultInterest ?? "" },
-  });
+function validate(values: Values) {
+  const errors: Errors = {};
+  if (clean(values.name, LIMITS.name).length < 2) errors.name = "Enter your name";
+  const digits = values.phone.replace(/\D/g, "").length;
+  if (!/^[0-9+\-\s()]+$/.test(values.phone.trim()) || digits < 8 || digits > 15)
+    errors.phone = "Enter a phone number, like 98765 43210";
+  if (values.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
+    errors.email = "Check the email address, or leave it empty";
+  if (clean(values.message, LIMITS.message).length < 10)
+    errors.message = "Write a sentence about what you need";
+  return errors;
+}
 
-  const compose = (values: FormValues) =>
-    [
-      `Enquiry from ${values.name}`,
-      values.organisation && `Organisation: ${values.organisation}`,
-      `Phone: ${values.phone}`,
-      `Email: ${values.email}`,
-      `Interest: ${values.interest}`,
-      values.location && `Site location: ${values.location}`,
-      "",
-      values.message,
-    ]
-      .filter(Boolean)
-      .join("\n");
+function compose(values: Values) {
+  const line = (label: string, field: keyof typeof LIMITS) => {
+    const value = clean(values[field], LIMITS[field]);
+    return value && `${label}: ${value}`;
+  };
+  const interest = INTERESTS.get(values.interest);
+  return [
+    "Enquiry from the website",
+    line("Name", "name"),
+    line("Phone", "phone"),
+    line("Email", "email"),
+    interest && `About: ${interest}`,
+    line("Location", "location"),
+    line("Message", "message"),
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
 
-  const onSubmit = (values: FormValues) => {
-    if (values.website) return; // Honeypot tripped.
-    setComposed(compose(values));
+export function EnquiryForm({ productNames }: { productNames: Record<string, string> }) {
+  const [values, setValues] = useState(EMPTY);
+  const [errors, setErrors] = useState<Errors>({});
+  const [message, setMessage] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const readyRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const interest = params.get("interest") ?? "";
+    const product = params.get("product") ?? "";
+    const department = params.get("department") ?? "";
+    const text = Object.prototype.hasOwnProperty.call(productNames, product)
+      ? `Please quote for: ${productNames[product]}. `
+      : DEPARTMENTS.has(department)
+        ? `Please quote for: ${DEPARTMENTS.get(department)}. `
+        : INTENTS.get(params.get("intent") ?? "");
+    setValues((current) => ({
+      ...current,
+      interest: INTERESTS.has(interest) ? interest : current.interest,
+      message: current.message || text || "",
+    }));
+  }, [productNames]);
+
+  useEffect(() => {
+    if (message) readyRef.current?.focus();
+  }, [message]);
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const found = validate(values);
+    setErrors(found);
+    const first = Object.keys(found)[0];
+    if (first) {
+      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    setMessage(compose(values));
   };
 
-  if (composed) {
+  /** Shared by every control, so labels, limits and errors stay wired up. */
+  const bind = (field: Field) => ({
+    id: `enquiry-${field}`,
+    name: field,
+    value: values[field],
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby": errors[field] ? `enquiry-${field}-error` : undefined,
+    className: cn(
+      "mt-1.5 block min-h-12 w-full rounded-control border bg-paper px-4 py-2.5 text-base",
+      errors[field] ? "border-red" : "border-line-strong focus:border-navy",
+    ),
+    onChange: (event: { target: { value: string } }) => {
+      setValues({ ...values, [field]: event.target.value });
+      if (errors[field]) setErrors({ ...errors, [field]: undefined });
+    },
+  });
+  const label = (field: Field, text: string, optional = false) => (
+    <label htmlFor={`enquiry-${field}`} className="font-medium">
+      {text}
+      {optional && <span className="font-normal text-ink-2"> (optional)</span>}
+    </label>
+  );
+  const error = (field: Field) =>
+    errors[field] && (
+      <p id={`enquiry-${field}-error`} className="mt-1.5 text-[0.9375rem] text-red">
+        {errors[field]}
+      </p>
+    );
+
+  if (message) {
     return (
-      <div className="rounded-[var(--radius-card)] border border-line bg-paper p-8 lg:p-10">
-        <h3 className="font-display text-[1.75rem] font-light text-ink">
-          Your enquiry is ready to send.
-        </h3>
-        <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-400">
-          Choose how you would like it to reach us. Both go to the same team, and
-          WhatsApp is usually answered fastest.
+      <div className="rounded-card border p-5 sm:p-8">
+        <h2 ref={readyRef} tabIndex={-1} className="text-section leading-tight outline-none">
+          Now send it
+        </h2>
+        <p className="mt-2 text-ink-2">
+          Your message is written but not sent yet. Choose an app, then press send there.
         </p>
-
-        <pre className="mt-7 max-h-56 overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-paper-tint p-5 font-sans text-[0.8125rem] leading-relaxed text-ink-600">
-          {composed}
-        </pre>
-
-        <div className="mt-7 flex flex-wrap gap-3">
+        <p className="mt-5 whitespace-pre-wrap rounded-control bg-mist p-4 [overflow-wrap:anywhere]">
+          {message}
+        </p>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
-            href={`${contact.whatsappHref}?text=${encodeURIComponent(composed)}`}
+            href={`${contact.whatsappHref}?text=${encodeURIComponent(message)}`}
             target="_blank"
             rel="noreferrer noopener"
-            className="group inline-flex h-13 items-center gap-2.5 rounded-full bg-gold px-7 py-4 text-[0.9375rem] font-medium text-ink transition-colors duration-500 hover:bg-gold-bright"
+            className={buttonStyles()}
           >
-            <MessageCircle className="size-4" aria-hidden />
-            Send on WhatsApp
+            <MessageCircle className="size-5" strokeWidth={1.5} aria-hidden />
+            Open WhatsApp
           </a>
           <a
-            href={`mailto:${contact.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(composed)}`}
-            className="group inline-flex items-center gap-2.5 rounded-full border border-line-strong px-7 py-4 text-[0.9375rem] font-medium text-ink transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-white"
+            href={`mailto:${contact.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(message)}`}
+            className={buttonStyles({ variant: "outline" })}
           >
-            <Mail className="size-4" aria-hidden />
-            Send by email
+            <Mail className="size-5" strokeWidth={1.5} aria-hidden />
+            Open email
           </a>
-          <button
-            type="button"
-            onClick={() => setComposed(null)}
-            className="inline-flex items-center px-5 py-4 text-[0.875rem] font-medium text-ink-400 transition-colors hover:text-ink"
-          >
-            Edit details
+          <button type="button" onClick={() => setMessage(null)} className="link min-h-12 px-3">
+            Edit
           </button>
         </div>
       </div>
@@ -122,154 +178,80 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: string }) {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      noValidate
-      className="rounded-[var(--radius-card)] border border-line bg-paper p-8 lg:p-10"
-    >
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Field label="Name" error={errors.name?.message} required>
+    <form ref={formRef} onSubmit={submit} noValidate className="rounded-card border p-5 sm:p-8">
+      <h2 className="text-section leading-tight tracking-[-0.015em]">Write to us</h2>
+      <noscript>
+        <p className="mt-3 text-red">
+          This form needs JavaScript. Please call {contact.phone} or email {contact.email}.
+        </p>
+      </noscript>
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div>
+          {label("name", "Name")}
+          <input type="text" autoComplete="name" required maxLength={LIMITS.name} {...bind("name")} />
+          {error("name")}
+        </div>
+        <div>
+          {label("phone", "Phone")}
+          <input type="tel" autoComplete="tel" required maxLength={LIMITS.phone} {...bind("phone")} />
+          {error("phone")}
+        </div>
+        <div>
+          {label("email", "Email", true)}
+          <input type="email" autoComplete="email" maxLength={LIMITS.email} {...bind("email")} />
+          {error("email")}
+        </div>
+        <div>
+          {label("location", "Area or address", true)}
           <input
-            {...register("name")}
             type="text"
-            autoComplete="name"
-            aria-invalid={Boolean(errors.name)}
-            className={inputClass(Boolean(errors.name))}
+            autoComplete="street-address"
+            maxLength={LIMITS.location}
+            {...bind("location")}
           />
-        </Field>
-
-        <Field label="Organisation" error={errors.organisation?.message}>
-          <input
-            {...register("organisation")}
-            type="text"
-            autoComplete="organization"
-            className={inputClass(false)}
-          />
-        </Field>
-
-        <Field label="Phone" error={errors.phone?.message} required>
-          <input
-            {...register("phone")}
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            aria-invalid={Boolean(errors.phone)}
-            className={inputClass(Boolean(errors.phone))}
-          />
-        </Field>
-
-        <Field label="Email" error={errors.email?.message} required>
-          <input
-            {...register("email")}
-            type="email"
-            autoComplete="email"
-            aria-invalid={Boolean(errors.email)}
-            className={inputClass(Boolean(errors.email))}
-          />
-        </Field>
-
-        <Field label="Interested in" error={errors.interest?.message} required>
-          <select
-            {...register("interest")}
-            aria-invalid={Boolean(errors.interest)}
-            className={cn(inputClass(Boolean(errors.interest)), "appearance-none pr-10")}
-          >
-            <option value="">Choose one…</option>
-            {INTERESTS.map((interest) => (
-              <option key={interest} value={interest}>
-                {interest}
-              </option>
-            ))}
+        </div>
+        <div className="sm:col-span-2">
+          {label("interest", "What is it about?", true)}
+          <select {...bind("interest")}>
+            <option value="">Not sure yet</option>
+            <optgroup label="Systems">
+              {solutions.map((s) => (
+                <option key={s.slug} value={s.slug}>
+                  {s.title}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Services">
+              {services.map((s) => (
+                <option key={s.slug} value={s.slug}>
+                  {s.title}
+                </option>
+              ))}
+            </optgroup>
           </select>
-        </Field>
-
-        <Field label="Site location" error={errors.location?.message}>
-          <input
-            {...register("location")}
-            type="text"
-            placeholder="City or area"
-            className={inputClass(false)}
-          />
-        </Field>
+        </div>
+        <div className="sm:col-span-2">
+          {label("message", "Message")}
+          <textarea rows={5} required maxLength={LIMITS.message} {...bind("message")} />
+          {error("message")}
+        </div>
       </div>
-
-      <div className="mt-6">
-        <Field label="About the site" error={errors.message?.message} required>
-          <textarea
-            {...register("message")}
-            rows={5}
-            placeholder="What has to be protected, roughly how large the premises are, and anything already installed."
-            aria-invalid={Boolean(errors.message)}
-            className={cn(inputClass(Boolean(errors.message)), "resize-y")}
-          />
-        </Field>
+      <div className="mt-6 rounded-control bg-mist p-4" aria-hidden>
+        <p className="text-sm text-ink-2">Your message so far</p>
+        <p className="mt-2 whitespace-pre-wrap text-[0.9375rem] leading-relaxed [overflow-wrap:anywhere]">
+          {compose(values)}
+        </p>
       </div>
-
-      {/* Honeypot. Hidden from users and assistive tech, visible to bots. */}
-      <div className="absolute left-[-9999px]" aria-hidden>
-        <label htmlFor="website">Website</label>
-        <input {...register("website")} id="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="group mt-8 inline-flex h-14 items-center gap-2.5 rounded-full bg-ink px-9 text-[0.9375rem] font-medium text-white transition-all duration-500 ease-[var(--ease-out-expo)] hover:bg-ink-700 hover:shadow-[var(--shadow-lifted)] active:scale-[0.98] disabled:opacity-50"
-      >
-        Prepare enquiry
-        <ArrowRight
-          className="size-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1"
-          aria-hidden
-        />
+      <button type="submit" className={cn(buttonStyles(), "mt-6 w-full sm:w-auto")}>
+        Prepare message
       </button>
-
-      <p className="mt-5 text-[0.75rem] leading-relaxed text-ink-400">
-        We use your details only to respond to this enquiry. See our{" "}
-        <a href="/privacy" className="text-ink underline underline-offset-2">
+      <p className="mt-4 text-[0.9375rem] text-ink-2">
+        You send it yourself in the next step. This website does not keep a copy. See our{" "}
+        <Link href="/privacy" className="link">
           privacy policy
-        </a>
+        </Link>
         .
       </p>
     </form>
-  );
-}
-
-function inputClass(hasError: boolean) {
-  return cn(
-    "w-full rounded-xl border bg-paper px-4 py-3 text-[0.9375rem] text-ink",
-    "transition-colors duration-300 placeholder:text-ink-300",
-    "focus:border-gold focus:outline-none",
-    hasError ? "border-red-500/60" : "border-line-strong",
-  );
-}
-
-function Field({
-  label,
-  error,
-  required,
-  children,
-}: {
-  label: string;
-  error?: string;
-  required?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className="block">
-      <span className="type-eyebrow text-ink-400">
-        {label}
-        {required && (
-          <span className="ml-1 text-gold-deep" aria-hidden>
-            *
-          </span>
-        )}
-      </span>
-      <span className="mt-2.5 block">{children}</span>
-      {error && (
-        <span role="alert" className="mt-2 block text-[0.75rem] text-red-600">
-          {error}
-        </span>
-      )}
-    </label>
   );
 }

@@ -33,18 +33,18 @@ export const services: Service[] = [
     slug: "installation",
     title: "Installation",
     summary:
-      "New installations surveyed, designed, cabled and commissioned by our own technicians.",
+      "New installations surveyed, designed, cabled and commissioned by trained technicians.",
     icon: "Wrench",
-    lede: "Most systems that fail were installed badly, not specified badly. Cable runs, terminations, power and mounting decide whether a system lasts five years or eighteen months.",
+    lede: "Survey, design, cabling, mounting and commissioning for new systems and replacements.",
     overview: [
-      "Saicom undertakes new installations across the full range — surveillance, fire and safety, access control, gate and perimeter, attendance, telephony, automation and networking. The work is done by trained technicians on our own staff rather than passed to a labour contractor.",
+      "Saicom undertakes new installations across the full range: surveillance, fire and safety, access control, gate and perimeter, attendance, telephony, automation and networking. The work is done by trained technicians.",
       "Every job starts with a site survey. We walk the premises, establish what has to be protected and what the site can physically support, then produce a design: device schedule, cable routes, power and network requirements, and storage sizing where recording is involved.",
-      "Handover is documented. You receive the device schedule, the network plan, credentials, and a demonstration that the system does what was specified — not a set of boxes on a wall and a phone number.",
+      "Handover is documented. You receive the device schedule, the network plan, credentials, and a demonstration that the system does what was specified, not a set of boxes on a wall and a phone number.",
     ],
     inclusions: [
       "Site survey and risk walk",
       "Design: device schedule, cable routes, power and network load",
-      "Supply of equipment from partner manufacturers",
+      "Supply of equipment",
       "Cabling, mounting, termination and commissioning",
       "Configuration, including remote access where applicable",
       "Documented handover and user demonstration",
@@ -55,12 +55,12 @@ export const services: Service[] = [
       {
         question: "Do you do the cabling yourselves?",
         answer:
-          "Yes. Cabling and termination are done by our own technicians as part of the installation, because that is where most long-term faults originate. Where a building has existing structured cabling in good condition, we will test and reuse it rather than charge you to duplicate it.",
+          "Yes. Cabling and termination are part of the installation, because that is where most long-term faults originate. Where a building has existing structured cabling in good condition, we will test and reuse it rather than charge you to duplicate it.",
       },
       {
         question: "How long does a typical installation take?",
         answer:
-          "It depends entirely on scale and on site access — a housing society gate system is days, a multi-floor commercial fit-out is weeks. We give a schedule with the quotation, and where a site is occupied we plan the disruptive work around your operating hours.",
+          "It depends entirely on scale and on site access, a housing society gate system is days, a multi-floor commercial fit-out is weeks. We give a schedule with the quotation, and where a site is occupied we plan the disruptive work around your operating hours.",
       },
       {
         question: "What do we get at handover?",
@@ -75,7 +75,7 @@ export const services: Service[] = [
     summary:
       "Comprehensive and non-comprehensive AMC covering scheduled service and breakdown attendance.",
     icon: "ShieldCheck",
-    lede: "An AMC is not insurance against failure. It is the difference between finding out a camera has been dead for three months, and finding out the week it happened.",
+    lede: "Scheduled servicing and breakdown visits under a yearly contract, with or without parts included.",
     overview: [
       "Saicom offers Annual Maintenance Contracts in two forms. A Comprehensive AMC covers scheduled preventive service and breakdown attendance, with parts included to the terms agreed. A Non-Comprehensive AMC covers the labour, service visits and diagnosis, with parts charged as used.",
       "Which one is right is a budgeting question rather than a technical one. Comprehensive suits organisations that need a fixed annual figure and cannot absorb unplanned spend; non-comprehensive usually costs less overall on newer equipment still within manufacturer warranty.",
@@ -105,7 +105,7 @@ export const services: Service[] = [
       {
         question: "How often are preventive visits?",
         answer:
-          "That is set in the contract and depends on the system and the environment — a dusty industrial site needs cleaning and inspection more often than an air-conditioned office. We recommend a frequency at survey and agree it with you.",
+          "That is set in the contract and depends on the system and the environment, a dusty industrial site needs cleaning and inspection more often than an air-conditioned office. We recommend a frequency at survey and agree it with you.",
       },
       {
         question: "What does an AMC cost?",
@@ -118,19 +118,19 @@ export const services: Service[] = [
     slug: "maintenance",
     title: "Maintenance & Call-Basis Visits",
     summary:
-      "Per-visit service for sites without an AMC — diagnosis, repair and parts as needed.",
+      "Per-visit service for sites without an AMC: diagnosis, repair and parts as needed.",
     icon: "Settings",
-    lede: "Not every site wants an annual contract. Call-basis visits exist for the ones that would rather pay for a problem when they have one.",
+    lede: "One-off visits for sites without a contract. Report the fault, and we diagnose and quote before repairing.",
     overview: [
       "Saicom attends on a call basis for organisations that do not hold an AMC. You report the fault, we attend, diagnose, and quote for the repair or replacement before doing the work.",
-      "This is the right arrangement for small installations, for equipment still within manufacturer warranty, and for sites where a fault would be noticed immediately anyway — a single-camera shop, a domestic system, a two-door office.",
+      "This is the right arrangement for small installations, for equipment still within manufacturer warranty, and for sites where a fault would be noticed immediately anyway: a single-camera shop, a domestic system, a two-door office.",
       "It is the wrong arrangement for anything where silent failure is the risk. If nobody would notice a dead channel for a month, an AMC costs less than the footage you did not have.",
     ],
     inclusions: [
       "Attendance on reported fault",
       "Diagnosis and written recommendation",
       "Repair or replacement quoted before work proceeds",
-      "Parts supplied from partner manufacturers",
+      "Supply of parts",
       "Option to convert to AMC at any point",
     ],
     suitedTo:
@@ -157,18 +157,18 @@ export const services: Service[] = [
     slug: "rentals",
     title: "Rentals",
     summary:
-      "Systems on rent across all brands — surveillance and security without the capital outlay.",
+      "Systems on rent across all brands, surveillance and security without the capital outlay.",
     icon: "CalendarClock",
-    lede: "Sometimes the right answer is not to buy. Project sites, temporary premises, events and committee-funded societies all have reasons to rent rather than own.",
+    lede: "Systems on rent for project sites, temporary offices, events and anyone who would rather not buy.",
     overview: [
-      "Saicom offers systems on rent across all brands we supply. The equipment remains our responsibility to maintain and replace, which removes both the capital outlay and the maintenance risk from your side of the ledger.",
+      "Saicom offers systems on rent across all brands we supply. You avoid the capital outlay, and the rental agreement sets out who maintains and replaces the equipment.",
       "This suits construction and project sites where the requirement ends with the project; temporary offices and exhibition premises; organisations that budget operationally rather than capitally; and housing societies whose committees approve annual expenditure rather than large one-off purchases.",
       "It also suits organisations that want to trial a configuration at scale before committing to buy it.",
     ],
     inclusions: [
       "Equipment supplied on rental terms",
       "Installation and commissioning",
-      "Maintenance and replacement for the rental period",
+      "Maintenance terms written into the agreement",
       "De-installation at end of term",
       "Option to purchase, subject to terms",
     ],
@@ -183,7 +183,7 @@ export const services: Service[] = [
       {
         question: "Who maintains rented equipment?",
         answer:
-          "We do. Maintenance and replacement for the rental period sit with us — that is a large part of why renting makes sense for temporary sites.",
+          "Maintenance and replacement terms are written into the rental agreement, so you know before signing what is covered.",
       },
       {
         question: "Can we buy the equipment at the end?",
@@ -196,12 +196,12 @@ export const services: Service[] = [
     slug: "buyback",
     title: "Buyback & Exchange",
     summary:
-      "Buy-back and exchange schemes for all brands — offset working equipment against an upgrade.",
+      "Buy-back and exchange schemes for all brands. Set working equipment against the cost of an upgrade.",
     icon: "Repeat",
-    lede: "Ageing equipment still has value. Buy-back and exchange put that value against the upgrade instead of leaving it in a store room.",
+    lede: "Set the value of your working equipment against the cost of the system that replaces it.",
     overview: [
       "Saicom operates buy-back and exchange schemes across all brands. If you are replacing a system that still has serviceable life in it, we will value the existing equipment and set that against the new supply.",
-      "It is most worthwhile where a system is being upgraded rather than replaced for failure — moving from analog to IP surveillance, from a conventional to an addressable fire panel, from analog EPABX to IP telephony. In each of those cases the outgoing equipment is generally still working.",
+      "It is most worthwhile where a system is being upgraded rather than replaced for failure: moving from analog to IP surveillance, from a conventional to an addressable fire panel, from analog EPABX to IP telephony. In each of those cases the outgoing equipment is generally still working.",
       "The valuation depends on age, condition, brand and current demand. We assess it on site as part of the upgrade quotation, so you see the net figure rather than two separate numbers.",
     ],
     inclusions: [
@@ -222,12 +222,12 @@ export const services: Service[] = [
       {
         question: "Do you take equipment you did not supply?",
         answer:
-          "Yes — the scheme applies across all brands we supply, whoever installed it originally.",
+          "Yes, the scheme applies across all brands we supply, whoever installed it originally.",
       },
       {
         question: "What if the equipment is not worth anything?",
         answer:
-          "We will tell you that plainly rather than pad the number elsewhere in the quotation. In that case we can still remove and dispose of it as part of the installation.",
+          "We will tell you that plainly. Ask us to quote for removing the old equipment along with the installation.",
       },
     ],
   },

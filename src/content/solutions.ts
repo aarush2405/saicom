@@ -39,33 +39,33 @@ export const solutions: Solution[] = [
     slug: "cctv",
     title: "CCTV & Surveillance",
     summary:
-      "IP, PTZ, panoramic and thermal camera systems with recording, storage and analytics engineered for continuous uptime.",
+      "IP, PTZ, panoramic and thermal cameras, with the recorders, storage and monitoring behind them.",
     capabilities: [
       "IP & analog cameras",
       "NVR / DVR up to 64 channels",
-      "Thermal & fever screening",
+      "Handheld thermal cameras",
       "Central monitoring",
     ],
     icon: "Cctv",
     featured: true,
-    lede: "Cameras are the easy part. Getting usable footage off them eighteen months later is the job — and that is a question of storage sizing, network headroom and who answers the phone when a channel drops.",
+    lede: "Cameras, recorders and storage chosen around what you need to see and how long you need to keep it.",
     overview: [
-      "Saicom designs and commissions surveillance for sites where the recording actually has to hold up: manufacturing floors, bank branches, hospitals, schools, housing societies and government premises. We specify the camera to the scene rather than to a price list — a corridor, a gate and a shop floor are three different optical problems.",
+      "Saicom designs and commissions surveillance for offices, factories, shops, schools and housing societies. We choose the camera for the scene it has to cover: a corridor, a gate and a shop floor each need a different lens.",
       "The range runs from dome and bullet cameras through speed dome, fish eye and panoramic units, to handheld thermal cameras and 4G mobile DVRs for vehicles. Recording is sized around retention, not channel count: DVR systems from 4 to 32 channels, NVR systems from 4 to 64, NAS boxes and surveillance-grade internal drives rated for continuous write.",
-      "Every install is handed over documented — camera schedule, IP plan, retention calculation and login credentials — and backed by AMC, call-basis visits or a rental arrangement, whichever suits how you budget.",
+      "After handover the system can be covered by an AMC, by call-basis visits or under a rental arrangement, whichever suits how you budget.",
     ],
     benefits: [
       { title: "Footage you can retrieve", body: "Retention is calculated before purchase, not discovered after an incident." },
-      { title: "One accountable party", body: "Cameras, cabling, switching, storage and power specified together, so no vendor can point at another." },
+      { title: "Planned as one system", body: "Cameras, cabling, switching, storage and power specified together." },
       { title: "Room to grow", body: "Channel and storage headroom sized for the next phase, not just today's camera count." },
-      { title: "Serviced by our own team", body: "Trained engineers and technicians on staff — support is not subcontracted." },
+      { title: "Serviced after handover", body: "Trained engineers and technicians who can maintain what was installed." },
     ],
     catalogueCategories: ["CCTV CAMERA"],
     faqs: [
       {
         question: "How many days of footage will I be able to keep?",
         answer:
-          "That depends on camera count, resolution, frame rate and whether the cameras record continuously or on motion. We calculate it during the site survey and quote the storage that meets your retention requirement — typically 30, 60 or 90 days — rather than fitting a standard drive and hoping.",
+          "That depends on camera count, resolution, frame rate and whether the cameras record continuously or on motion. We calculate it during the site survey and quote the storage that meets your retention requirement, typically 30, 60 or 90 days, rather than fitting a standard drive and hoping.",
       },
       {
         question: "Can you work with the cameras already installed?",
@@ -80,7 +80,7 @@ export const solutions: Solution[] = [
       {
         question: "What happens when a camera fails?",
         answer:
-          "Under an Annual Maintenance Contract, call-basis visits are included to the terms agreed. Without one, we attend on a per-visit basis. Because we hold direct partnerships with the manufacturers we supply, warranty replacements and firmware are handled by us rather than passed back to you.",
+          "Under an Annual Maintenance Contract, call-basis visits are included to the terms agreed. Without one, we attend on a per-visit basis. Warranty terms come from the manufacturer, so tell us the model and purchase date and we will check what applies.",
       },
     ],
   },
@@ -88,7 +88,7 @@ export const solutions: Solution[] = [
     slug: "fire-safety",
     title: "Fire & Safety",
     summary:
-      "Conventional and addressable detection, suppression and voice evacuation, commissioned to code.",
+      "Conventional and addressable detection, suppression and voice evacuation, from a single extinguisher to a hydrant system.",
     capabilities: [
       "Addressable panels",
       "Smoke & multi detectors",
@@ -96,7 +96,7 @@ export const solutions: Solution[] = [
       "PA & voice evacuation",
     ],
     icon: "Flame",
-    lede: "A fire system's job is to buy people time. Everything about its specification — zone or address, bell or voice, dry powder or clean agent — comes back to how fast a building can be emptied.",
+    lede: "Detection, suppression and evacuation systems, chosen by the size of the building and who is in it.",
     overview: [
       "Saicom supplies and installs both conventional and addressable fire alarm systems. Conventional panels are the economical answer for small premises where a zone is enough to find the source. Addressable panels identify the individual device, which on a large floor plate or a multi-storey building is the difference between minutes and seconds.",
       "Detection covers smoke detectors and multi-detectors; suppression runs from dry powder and CO₂ extinguishers to modular clean agent units for server rooms, automatic fire balls and long-life automatic extinguishers, up to full fire hydrant systems. Voice evacuation and PA sound systems are supplied where a bell alone will not direct people out.",
@@ -111,7 +111,7 @@ export const solutions: Solution[] = [
     catalogueCategories: ["Fire Safety Products", "Sign Board"],
     faqs: [
       {
-        question: "Conventional or addressable — which do I need?",
+        question: "Conventional or addressable, which do I need?",
         answer:
           "As a rule of thumb: conventional suits small, simple premises where a zone indication tells you where to go. Addressable suits larger or multi-storey buildings, where you need to know which device triggered rather than which floor. We will recommend based on your layout and, where applicable, what the local fire authority expects.",
       },
@@ -139,10 +139,10 @@ export const solutions: Solution[] = [
       "Electronic door locks",
     ],
     icon: "Fingerprint",
-    lede: "Access control fails quietly. Not when someone breaks in, but when a leaver's card still works six months later — which is a question of administration, not hardware.",
+    lede: "Readers, locks and visitor records that decide who can open which door, and keep a log of it.",
     overview: [
       "Saicom supplies Wi-Fi based biometric and face recognition access control, palm readers, and full visitor management systems. Credentials are chosen for the environment: fingerprint is unreliable on a shop floor where hands are dirty or gloved, which is exactly where face or palm recognition earns its cost.",
-      "For doors that do not warrant a full controller, the range covers electronic main door locks, smart and Wi-Fi smart locks, face door locks, digital door locks and anti-theft alarm locks — appropriate for offices, apartments and standalone rooms.",
+      "For doors that do not warrant a full controller, the range covers electronic main door locks, smart and Wi-Fi smart locks, face door locks, digital door locks and anti-theft alarm locks, appropriate for offices, apartments and standalone rooms.",
       "Where access control and attendance overlap, we specify one device to serve both, so the same enrolment drives the door and the payroll rather than maintaining two lists of the same people.",
     ],
     benefits: [
@@ -166,7 +166,7 @@ export const solutions: Solution[] = [
       {
         question: "What happens during a power failure?",
         answer:
-          "That is a design decision made per door: fail-safe doors unlock so people can leave, fail-secure doors stay locked. Fire exits are always fail-safe. We set this out door by door in the design stage and specify the UPS or backup supply required.",
+          "That is a design decision made per door: fail-safe doors unlock so people can leave, fail-secure doors stay locked. Doors on an escape route need to release on power loss or fire alarm. We set this out door by door in the design stage and specify the UPS or backup supply required.",
       },
     ],
   },
@@ -182,7 +182,7 @@ export const solutions: Solution[] = [
       "Baggage & metal screening",
     ],
     icon: "ShieldCheck",
-    lede: "The cheapest security is the kind that stops a problem at the gate. Perimeter control is also the most visible thing a visitor meets, so it has to be quick as well as firm.",
+    lede: "Barriers, turnstiles and screening equipment for vehicles and people at the edge of the site.",
     overview: [
       "Saicom supplies the full gate and perimeter range: boom barriers in manual, automatic, folding arm and fencing arm forms; flap barriers, tripod turnstiles, single-door turnstiles and swing barriers for pedestrian control; bollards and swing and sliding motorised gates for vehicles.",
       "For sites where identification has to happen without stopping, UHF long-range RFID readers pick up a tagged vehicle at distance and raise the barrier before it reaches the gate. Where screening is required, we supply door frame metal detectors, thermo door frame metal detectors and X-ray baggage scanner machines.",
@@ -190,7 +190,7 @@ export const solutions: Solution[] = [
     ],
     benefits: [
       { title: "Flow without queues", body: "Long-range RFID and fast-acting barriers keep gate traffic moving at shift change." },
-      { title: "One person, one entry", body: "Tripod and flap barriers enforce single-person passage and defeat tailgating." },
+      { title: "One person, one entry", body: "Tripod and flap barriers admit one person per credential and discourage tailgating." },
       { title: "Screening where required", body: "DFMD, thermo-DFMD and X-ray baggage scanning for regulated and public-facing premises." },
       { title: "Provable patrols", body: "Guard tour systems that log the round instead of relying on a signature." },
     ],
@@ -226,11 +226,11 @@ export const solutions: Solution[] = [
     ],
     icon: "Network",
     featured: true,
-    lede: "Every system on this site — cameras, access control, attendance, telephony — is a network device. Which means the network is not a separate project, it is the foundation the rest of the budget sits on.",
+    lede: "Switches, Wi-Fi, racks, computers and storage, sized for the cameras, phones and people that use them.",
     overview: [
       "Saicom supplies and installs network switches, Wi-Fi routers, range extenders and access points, server racks, desktop computers and laptops, and storage across three grades: computer internal drives, surveillance internal drives rated for continuous write, and external drives for backup.",
       "The distinction matters more than it looks. A desktop-grade drive in a 32-channel NVR will fail, and it will fail at the moment you need the footage. We specify surveillance-rated storage for recording duties as a matter of course.",
-      "Because we also supply the cameras, controllers and phones that sit on the network, we size the switching and bandwidth for the actual device load — including PoE budget — rather than leaving it to be discovered on commissioning day.",
+      "Because we also supply the cameras, controllers and phones that sit on the network, we size the switching and bandwidth for the actual device load, including PoE budget, rather than leaving it to be discovered on commissioning day.",
     ],
     benefits: [
       { title: "Sized for the real load", body: "PoE budget and bandwidth calculated against the actual device schedule." },
@@ -243,7 +243,7 @@ export const solutions: Solution[] = [
       {
         question: "Do my cameras need a separate network?",
         answer:
-          "On anything beyond a handful of cameras, yes — usually a separate VLAN rather than separate physical cabling. It keeps surveillance traffic off the business network and keeps recording unaffected by an office backup running at the same time. We set this out in the design.",
+          "On anything beyond a handful of cameras, yes, usually a separate VLAN rather than separate physical cabling. It keeps surveillance traffic off the business network and keeps recording unaffected by an office backup running at the same time. We set this out in the design.",
       },
       {
         question: "Can you supply and rack servers?",
@@ -261,15 +261,15 @@ export const solutions: Solution[] = [
     slug: "automation",
     title: "Automation & AV",
     summary:
-      "Home, office and boardroom control — lighting, climate, displays and conferencing on one interface.",
+      "Home, office and boardroom control: lighting, climate, displays and conferencing on one interface.",
     capabilities: [
       "Wi-Fi home automation",
       "Boardroom AV integration",
       "Video walls & smart boards",
       "Home theatre",
     ],
-    icon: "Sparkles",
-    lede: "Automation earns its keep when nobody has to think about it. A boardroom that starts a call at one press, a home that turns itself down when the last person leaves.",
+    icon: "SlidersHorizontal",
+    lede: "Lighting, displays, projectors and conferencing for homes, offices, classrooms and boardrooms.",
     overview: [
       "Saicom supplies Wi-Fi home automation systems for residences and offices, alongside AV integration and boardroom solutions where displays, sources, audio and conferencing have to work as one system rather than a stack of remotes.",
       "The display range covers LED displays, LED televisions, interactive smart boards for classrooms and meeting rooms, and video walls for control rooms and lobbies. Projection is served by LCD and DLP projectors with wall-mounted instalock screens.",
@@ -277,7 +277,7 @@ export const solutions: Solution[] = [
     ],
     benefits: [
       { title: "One interface", body: "Lighting, climate, displays and sources under a single control rather than four remotes." },
-      { title: "Rooms that just work", body: "Boardroom AV commissioned so a meeting starts without a technician." },
+      { title: "Rooms ready to use", body: "Boardroom AV commissioned so a meeting starts without a technician." },
       { title: "Classroom ready", body: "Interactive smart boards specified for the room's throw distance and light." },
       { title: "Installed, not delivered", body: "Mounting, cabling, calibration and handover included." },
     ],
@@ -291,7 +291,7 @@ export const solutions: Solution[] = [
       {
         question: "Can automation be retrofitted to an existing building?",
         answer:
-          "Wi-Fi based automation is designed exactly for that — it avoids re-wiring, which is what makes retrofit viable in an occupied building. Wired systems give more control and are better suited to properties under construction or full renovation.",
+          "Wi-Fi based automation is designed exactly for that, it avoids re-wiring, which is what makes retrofit viable in an occupied building. Wired systems give more control and are better suited to properties under construction or full renovation.",
       },
       {
         question: "Projector or large-format display for a meeting room?",
@@ -301,7 +301,7 @@ export const solutions: Solution[] = [
       {
         question: "Do you handle boardroom video conferencing?",
         answer:
-          "Yes — audio video conferencing systems are part of the telecom range and are normally specified together with the room's displays and audio so that one system is commissioned rather than three.",
+          "Yes, audio video conferencing systems are part of the telecom range and are normally specified together with the room's displays and audio so that one system is commissioned rather than three.",
       },
     ],
   },
@@ -309,18 +309,18 @@ export const solutions: Solution[] = [
     slug: "attendance",
     title: "Time & Attendance",
     summary:
-      "Workforce attendance from fingerprint to face to Aadhaar, reconciled straight into payroll.",
+      "Attendance by fingerprint, face or phone, with the records ready for payroll.",
     capabilities: [
       "Biometric attendance",
       "Face recognition",
-      "Aadhaar-based systems",
+      "Field staff app",
       "Payroll integration",
     ],
     icon: "Clock",
-    lede: "Attendance hardware is cheap. The cost is in the hours someone spends every month reconciling a register against a payroll sheet — which is the part worth automating.",
+    lede: "Attendance devices for the office and the shop floor, and an app for staff who work in the field.",
     overview: [
       "Saicom supplies biometric time attendance systems, Wi-Fi biometric and Wi-Fi face recognition units that double as access control, Aadhaar-based biometric systems, iris and biometric POS micro ATM machines, and standalone biometric fingerprint scanners.",
-      "For distributed teams, field staff tracking and attendance software with a mobile app records attendance away from a fixed device — appropriate for sales teams, service engineers and site supervisors.",
+      "For distributed teams, field staff tracking and attendance software with a mobile app records attendance away from a fixed device, appropriate for sales teams, service engineers and site supervisors.",
       "Payroll software is available to consume the attendance data directly, so month-end becomes a review rather than a re-entry exercise.",
     ],
     benefits: [
@@ -334,7 +334,7 @@ export const solutions: Solution[] = [
       {
         question: "Can one device handle both attendance and door access?",
         answer:
-          "Yes — much of the range is sold as time attendance cum access control. It is normally the sensible choice: one enrolment, one device at the door, and one record covering both who came in and when.",
+          "Yes, much of the range is sold as time attendance cum access control. It is normally the sensible choice: one enrolment, one device at the door, and one record covering both who came in and when.",
       },
       {
         question: "How do we track staff who work off site?",
@@ -344,7 +344,7 @@ export const solutions: Solution[] = [
       {
         question: "Is Aadhaar-based attendance available?",
         answer:
-          "Yes, Aadhaar-based biometric systems are part of the range, along with iris and biometric POS micro ATM machines where that form factor is required.",
+          "Aadhaar-based biometric devices are in the catalogue, along with iris and biometric POS micro ATM machines. Who may use Aadhaar authentication, and for what, is set by law, so confirm that your organisation is permitted to before ordering.",
       },
     ],
   },
@@ -352,7 +352,7 @@ export const solutions: Solution[] = [
     slug: "telecom",
     title: "EPABX & Telecom",
     summary:
-      "Analog, digital and IP telephony with conferencing, voice logging and IVR — where Saicom began.",
+      "Analog, digital and IP telephony with conferencing, voice logging and IVR. This is where Saicom began.",
     capabilities: [
       "Analog & digital EPABX",
       "IP telephony & softphones",
@@ -360,9 +360,9 @@ export const solutions: Solution[] = [
       "IVR & conferencing",
     ],
     icon: "PhoneCall",
-    lede: "Telecommunications is the discipline Saicom was founded on. Two decades later it is still the system a business notices fastest when it goes down.",
+    lede: "Analog, digital and IP phone systems. Telecommunications is the field Saicom started in.",
     overview: [
-      "The range covers analog EPABX, digital EPABX and digital IP EPABX systems, key phones, IP phones and softphones — which means a business can move from analog to IP at its own pace rather than replacing everything at once.",
+      "The range covers analog EPABX, digital EPABX and digital IP EPABX systems, key phones, IP phones and softphones, which means a business can move from analog to IP at its own pace rather than replacing everything at once.",
       "Voice loggers are available in USB-based and computer-based forms for organisations that need calls recorded for compliance, training or dispute resolution. IVR systems route callers without a receptionist, and audio video conferencing systems handle meetings across sites.",
       "Analog telephones and cordless phones are stocked as consumables, along with the cabling and power accessories that go with them.",
     ],
@@ -370,7 +370,7 @@ export const solutions: Solution[] = [
       { title: "Migrate at your pace", body: "Hybrid analog and IP so a phased move costs less than a rip-and-replace." },
       { title: "Calls on record", body: "USB or computer-based voice logging for compliance and training." },
       { title: "Callers routed", body: "IVR that gets a caller to the right desk without a switchboard." },
-      { title: "Founding discipline", body: "Telecom is where the company started — this is not an add-on line." },
+      { title: "Founding discipline", body: "Telecom is where the company started, this is not an add-on line." },
     ],
     catalogueCategories: ["Telecommunication"],
     faqs: [
@@ -382,7 +382,7 @@ export const solutions: Solution[] = [
       {
         question: "Do you supply call recording?",
         answer:
-          "Yes — voice loggers in both USB-based and computer-based forms. Which is appropriate depends on how many lines you need to record and how long recordings must be retained.",
+          "Yes, voice loggers in both USB-based and computer-based forms. Which is appropriate depends on how many lines you need to record and how long recordings must be retained.",
       },
       {
         question: "Can you connect multiple branches on one system?",

@@ -2,77 +2,42 @@ import Link from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-/**
- * One button, four voices. The gold fill is reserved for the single most
- * important action on any given screen — if two are on screen, one is wrong.
- */
-const button = cva(
-  [
-    "group relative inline-flex items-center justify-center gap-2.5",
-    "font-sans font-medium tracking-[-0.01em] whitespace-nowrap",
-    "rounded-full transition-[color,background-color,border-color,transform,box-shadow]",
-    "duration-500 ease-[var(--ease-out-expo)]",
-    "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
-  ],
+export const buttonStyles = cva(
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-5 text-base font-medium transition-colors active:translate-y-px",
   {
     variants: {
       variant: {
-        primary:
-          "bg-ink text-white hover:bg-ink-700 hover:shadow-[var(--shadow-lifted)]",
-        gold: "bg-gold text-ink hover:bg-gold-bright hover:shadow-[var(--shadow-gold)]",
-        outline:
-          "border border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-white",
-        "outline-invert":
-          "border border-white/25 text-white hover:border-white hover:bg-white hover:text-ink",
-        ghost: "text-ink hover:text-gold-deep",
-      },
-      size: {
-        sm: "h-10 px-5 text-[0.8125rem]",
-        md: "h-12 px-7 text-[0.875rem]",
-        lg: "h-14 px-9 text-[0.9375rem]",
+        primary: "bg-navy text-white hover:bg-navy-hover",
+        outline: "border border-line-strong bg-paper text-ink hover:border-navy hover:bg-mist",
+        invert: "bg-white text-navy hover:bg-mist-2",
+        "outline-invert": "border border-white/35 text-white hover:border-white hover:bg-white/10",
       },
     },
-    defaultVariants: { variant: "primary", size: "md" },
+    defaultVariants: { variant: "primary" },
   },
 );
 
-type ButtonProps = VariantProps<typeof button> & {
-  className?: string;
-  children: React.ReactNode;
-};
+type Props = VariantProps<typeof buttonStyles> &
+  Omit<React.ComponentProps<typeof Link>, "href"> & { href: string };
 
-type ButtonLinkProps = ButtonProps &
-  Omit<React.ComponentProps<typeof Link>, "className" | "children">;
-
-export function ButtonLink({
-  variant,
-  size,
-  className,
-  children,
-  ...props
-}: ButtonLinkProps) {
+/** Internal routes use the router; tel:, mailto: and https: are plain anchors. */
+export function ButtonLink({ href, variant, className, children, ...rest }: Props) {
+  const classes = cn(buttonStyles({ variant }), className);
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={classes} {...rest}>
+        {children}
+      </Link>
+    );
+  }
+  const external = href.startsWith("https://");
   return (
-    <Link className={cn(button({ variant, size }), className)} {...props}>
+    <a
+      href={href}
+      className={classes}
+      {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+    >
       {children}
-    </Link>
+    </a>
   );
 }
-
-type NativeButtonProps = ButtonProps &
-  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">;
-
-export function Button({
-  variant,
-  size,
-  className,
-  children,
-  ...props
-}: NativeButtonProps) {
-  return (
-    <button className={cn(button({ variant, size }), className)} {...props}>
-      {children}
-    </button>
-  );
-}
-
-export { button as buttonVariants };

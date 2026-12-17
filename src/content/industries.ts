@@ -30,7 +30,7 @@ export const industries: Industry[] = [
     slug: "healthcare",
     title: "Healthcare",
     note: "Patient privacy, restricted wards, 24×7 uptime",
-    lede: "A hospital cannot be locked down like a bank and cannot be left open like a mall. Everything has to stay accessible to the people who need it at 3am, and closed to everyone else.",
+    lede: "Wards, pharmacies and records rooms need control while the rest of the building stays open to visitors.",
     challenges: [
       { title: "Restricted areas inside a public building", body: "Pharmacy, records, ICU, neonatal and theatre need controlled access while the rest of the site stays open to visitors." },
       { title: "Privacy obligations", body: "Camera placement has to cover corridors and entries without recording patients in treatment." },
@@ -44,7 +44,7 @@ export const industries: Industry[] = [
     slug: "education",
     title: "Education",
     note: "Campus-wide coverage, attendance, safe egress",
-    lede: "Schools and campuses have the hardest version of the problem: a large open site, a young population, and parents who expect to know that both are being looked after.",
+    lede: "Large open sites, young occupants, and gates that need a record of who came and went.",
     challenges: [
       { title: "Large open campuses", body: "Multiple buildings, playgrounds and gates to cover on a budget set by a trust or committee." },
       { title: "Attendance at scale", body: "Student and staff attendance across sections, recorded daily and defensibly." },
@@ -58,7 +58,7 @@ export const industries: Industry[] = [
     slug: "manufacturing",
     title: "Manufacturing",
     note: "Perimeter, material gates, shift attendance",
-    lede: "On a plant, security and productivity are the same conversation. The gate that stops theft is also the gate that decides how long shift change takes.",
+    lede: "Material gates, shift change and long perimeters, with readers that work for dirty or gloved hands.",
     challenges: [
       { title: "Material movement", body: "Goods gates need a record of what left, when, and on whose authority." },
       { title: "Shift change congestion", body: "Hundreds of people and vehicles through one gate inside a few minutes." },
@@ -72,7 +72,7 @@ export const industries: Industry[] = [
     slug: "commercial",
     title: "Commercial",
     note: "Lobby screening, multi-tenant access, AV",
-    lede: "An office building has to feel open to a visitor and closed to everyone else — and it has to do that for several tenants who do not share a security policy.",
+    lede: "A shared lobby, several tenants with different access rights, and meeting rooms that have to work.",
     challenges: [
       { title: "Multiple tenants, one lobby", body: "Access rights that differ floor by floor while the entrance stays common." },
       { title: "Visitor throughput", body: "Reception queues at 9:30am if the visitor process is manual." },
@@ -86,7 +86,7 @@ export const industries: Industry[] = [
     slug: "residential",
     title: "Residential",
     note: "Intercom, visitor management, society gates",
-    lede: "In a housing society the security system has to be operated by a rotating guard and answerable to a managing committee. Anything complicated will be switched off within a year.",
+    lede: "Gates, intercoms and visitor records that a rotating guard can run and a committee can afford.",
     challenges: [
       { title: "Guard turnover", body: "The system has to be usable by someone trained in an afternoon." },
       { title: "Visitor and delivery volume", body: "A paper register at the gate is neither searchable nor reliable." },
@@ -100,7 +100,7 @@ export const industries: Industry[] = [
     slug: "retail",
     title: "Retail",
     note: "Shrinkage, footfall analytics, cash handling",
-    lede: "Retail loses money in small amounts, continuously, from several directions at once. The system has to see the till, the stockroom and the door with equal clarity.",
+    lede: "Coverage for the till, the stockroom and the door, plus cash counting at close.",
     challenges: [
       { title: "Shrinkage at the till and the back door", body: "Coverage has to include staff-side areas, not just the shop floor." },
       { title: "Cash handling", body: "Counting, verification and fake note detection at close of trade." },
@@ -114,7 +114,7 @@ export const industries: Industry[] = [
     slug: "government",
     title: "Government",
     note: "Compliance, baggage screening, audit trails",
-    lede: "Public premises are judged on process as much as outcome. What matters is that access, screening and retention can be evidenced afterwards.",
+    lede: "Screening, access and visitor records that can be produced when someone asks for them.",
     challenges: [
       { title: "Screening at entry", body: "Metal detection and baggage scanning for premises open to the public." },
       { title: "Auditable records", body: "Access and visitor logs that survive an audit rather than a spot check." },
@@ -128,7 +128,7 @@ export const industries: Industry[] = [
     slug: "hospitality",
     title: "Hospitality",
     note: "Guest experience without visible security",
-    lede: "In a hotel the security has to disappear. A guest should never queue, never be scanned, and never notice the system that is protecting their room.",
+    lede: "Room locks, back-of-house access and fire systems that stay out of the guest's way.",
     challenges: [
       { title: "Security that stays invisible", body: "Coverage and access control that do not intrude on the guest experience." },
       { title: "Room-level access", body: "Locks that can be re-keyed instantly at checkout without a locksmith." },
@@ -140,9 +140,9 @@ export const industries: Industry[] = [
   },
   {
     slug: "data-centers",
-    title: "Data Centers",
+    title: "Data centres",
     note: "Layered access, rack-level audit, fire suppression",
-    lede: "A data centre inverts the usual priorities. Almost nobody needs to get in, everything that happens inside must be recorded, and the suppression system must not destroy what it is protecting.",
+    lede: "Separate control for perimeter, hall and rack, and fire suppression that does not harm equipment.",
     challenges: [
       { title: "Layered access", body: "Perimeter, building, hall and rack each controlled and logged separately." },
       { title: "Suppression without water", body: "Clean agent systems that protect equipment rather than ruining it." },

@@ -8,8 +8,6 @@
  */
 
 export const about = {
-  eyebrow: "About us",
-  title: ["Welcome to", "SAICOM."],
 
   /** Verbatim. Displayed as the two pull-quotes under the title. */
   mottos: [
@@ -58,9 +56,8 @@ export const about = {
   record: [
     { term: "Established", detail: "2005" },
     { term: "Legal status", detail: "Proprietorship" },
-    { term: "Proprietor", detail: "R. Nalavade" },
     { term: "Headquarters", detail: "Mulund (E), Mumbai" },
     { term: "GST registered", detail: "2017" },
-    { term: "Registrations", detail: "MSME · BNI member" },
+    { term: "Registrations", detail: "MSME, BNI member" },
   ],
 } as const;

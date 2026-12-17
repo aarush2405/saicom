@@ -25,6 +25,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   industries.forEach((i) => paths.add(`/industries/${i.slug}`));
   services.forEach((s) => paths.add(`/services/${s.slug}`));
 
+  paths.add("/privacy");
+  paths.add("/terms");
+
   const now = new Date();
 
   return [...paths].map((path) => ({

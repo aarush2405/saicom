@@ -6,32 +6,54 @@ import {
   Network,
   PhoneCall,
   ShieldCheck,
-  Sparkles,
+  SlidersHorizontal,
   type LucideIcon,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-/**
- * Explicit map rather than a dynamic import, so tree-shaking still works and
- * a typo in the content file falls back to a sensible mark instead of crashing.
- */
 const icons: Record<string, LucideIcon> = {
   Cctv,
   Flame,
   Fingerprint,
   ShieldCheck,
   Network,
-  Sparkles,
+  SlidersHorizontal,
   Clock,
   PhoneCall,
 };
 
-export function SolutionIcon({
-  name,
+export function SolutionIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = icons[name] ?? ShieldCheck;
+  return <Icon className={className} strokeWidth={1.5} aria-hidden />;
+}
+
+/**
+ * The plan symbol: each discipline keeps the same number and mark on the plan,
+ * in lists and on its own page.
+ */
+export function PlanSymbol({
+  number,
+  icon,
+  tone = "navy",
   className,
 }: {
-  name: string;
+  number: number;
+  icon: string;
+  tone?: "navy" | "gold";
   className?: string;
 }) {
-  const Icon = icons[name] ?? ShieldCheck;
-  return <Icon className={className} strokeWidth={1.4} aria-hidden />;
+  return (
+    <span
+      className={cn(
+        "inline-flex h-10 shrink-0 items-center gap-2 rounded-control pl-3 pr-2.5 transition-colors",
+        tone === "gold"
+          ? "bg-gold text-navy-deep"
+          : "bg-navy text-white group-hover:bg-gold group-hover:text-navy-deep",
+        className,
+      )}
+    >
+      <span className="font-mono text-sm">{number}</span>
+      <SolutionIcon name={icon} className="size-5" />
+    </span>
+  );
 }

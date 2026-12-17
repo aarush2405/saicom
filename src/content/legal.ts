@@ -13,7 +13,7 @@
 export type LegalSection = { heading: string; body: string[] };
 
 /** ISO date the documents were last substantively changed. */
-export const LEGAL_UPDATED = "2026-08-04";
+export const LEGAL_UPDATED = "2026-12-17";
 
 export const privacy: LegalSection[] = [
   {
@@ -42,7 +42,7 @@ export const privacy: LegalSection[] = [
   {
     heading: "How long we keep it",
     body: [
-      "Enquiries that do not proceed are kept only as long as is useful to follow up, and are then deleted.",
+      "Enquiries that do not proceed are kept only as long as is useful to follow up. You can ask us to delete yours at any time.",
       "Where you become a client, we retain project, installation and service records for as long as we support the installation and for as long as tax and statutory records require thereafter.",
     ],
   },
@@ -50,7 +50,7 @@ export const privacy: LegalSection[] = [
     heading: "Cookies and analytics",
     body: [
       "This website does not set advertising cookies and does not run analytics or tracking scripts at the time of writing.",
-      "The contact page embeds a Google Maps frame so you can find our office. Google may set its own cookies and receive your IP address when that frame loads. That processing is governed by Google's own privacy policy, not ours. If you would rather not load it, you can reach us using the address printed on the same page.",
+      "The contact page can show a Google map of our office. It loads only if you press “Show map”. From then on Google may set its own cookies and receive your IP address, under Google's privacy policy rather than ours. The address is printed on the same page if you would rather not load it.",
       "If we add analytics in future, this policy will be updated before it goes live.",
     ],
   },

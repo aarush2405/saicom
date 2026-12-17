@@ -1,83 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ImageOff, Wrench } from "lucide-react";
 import { categoryLabel, type Product } from "@/content/catalogue";
 
-/**
- * Catalogue tile.
- *
- * Product shots are studio cut-outs on white, so they are `object-contain` on a
- * tinted plate rather than cropped to fill — cropping a camera body to a card
- * edge loses the one thing the buyer is looking at.
- */
-export function ProductCard({
-  product,
-  priority = false,
-  className,
-}: {
-  product: Product;
-  /** Only the first row of the first group should preload. */
-  priority?: boolean;
-  className?: string;
-}) {
+/** A row with a thumbnail on phones, a card from 640px up. */
+export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-paper",
-        "transition-[transform,box-shadow,border-color] duration-700 ease-[var(--ease-out-expo)]",
-        "hover:-translate-y-1 hover:border-transparent hover:shadow-[var(--shadow-lifted)]",
-        className,
-      )}
+      className="group flex h-full items-center gap-4 rounded-card border bg-paper p-3 transition-colors hover:border-navy sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
     >
-      <div className="relative aspect-[3/2] overflow-hidden bg-paper-tint">
+      <span className="relative block h-16 w-24 shrink-0 overflow-hidden sm:h-auto sm:w-full sm:rounded-t-card sm:border-b sm:p-4">
         {product.image ? (
           <Image
             src={product.image}
-            alt={product.name}
-            fill
-            priority={priority}
-            loading={priority ? undefined : "lazy"}
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 22vw"
-            className="object-contain p-4 transition-transform duration-[1.1s] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
+            alt=""
+            width={600}
+            height={400}
+            className="size-full object-contain sm:aspect-3/2"
           />
         ) : (
-          <div
-            aria-hidden
-            className="grain absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(70% 60% at 30% 20%, rgba(198,161,91,0.20), transparent 62%), linear-gradient(155deg, #f7f6f3 0%, #e2ded4 100%)",
-            }}
-          />
+          <span className="flex size-full items-center justify-center text-ink-3 sm:aspect-3/2">
+            {product.group === "Services" ? (
+              <Wrench className="size-8" strokeWidth={1.25} aria-hidden />
+            ) : (
+              <ImageOff className="size-8" strokeWidth={1.25} aria-hidden />
+            )}
+          </span>
         )}
-
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-          style={{
-            background:
-              "radial-gradient(90% 70% at 50% 100%, rgba(198,161,91,0.14), transparent 60%)",
-          }}
-        />
-      </div>
-
-      <div className="flex flex-1 flex-col border-t border-line p-5">
-        <p className="type-eyebrow text-[0.5625rem] text-gold-deep">
-          {categoryLabel(product)}
-        </p>
-        <h3 className="mt-3 flex-1 font-display text-[1.25rem] font-light leading-[1.15] text-ink">
-          {product.name}
-        </h3>
-        <span className="mt-5 inline-flex items-center gap-1.5 text-[0.6875rem] font-medium tracking-[0.02em] text-ink-400 transition-colors duration-500 group-hover:text-gold-deep">
-          Enquire
-          <ArrowUpRight
-            className="size-3 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden
-          />
-        </span>
-      </div>
+      </span>
+      <span className="min-w-0 flex-1 sm:p-4">
+        <span className="block font-medium leading-snug group-hover:text-navy">{product.name}</span>
+        <span className="mt-1 block text-sm leading-snug text-ink-2">{categoryLabel(product)}</span>
+      </span>
     </Link>
+  );
+}
+
+export function ProductGrid({ products }: { products: Product[] }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      {products.map((product) => (
+        <li key={product.slug}>
+          <ProductCard product={product} />
+        </li>
+      ))}
+    </ul>
   );
 }

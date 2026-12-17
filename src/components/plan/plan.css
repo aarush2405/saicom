@@ -1,0 +1,205 @@
+/* Cable runs draw themselves once, when the system they belong to is shown. */
+.plan-run {
+  stroke-dasharray: 1;
+  animation: plan-run 900ms var(--ease-out) both;
+}
+.plan-in {
+  animation: plan-in 300ms var(--ease-out) both;
+}
+.plan-device {
+  fill: var(--color-gold);
+  stroke: var(--color-navy-deep);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 150ms, transform 200ms var(--ease-out);
+}
+.plan-device[data-state="pass"] {
+  fill: var(--color-navy-hover);
+  stroke: var(--color-gold);
+  transform: scale(1.2);
+}
+.plan-device[data-state="alert"] {
+  fill: var(--color-red);
+  stroke: #fff;
+  transform: scale(1.2);
+}
+.plan-pick {
+  cursor: pointer;
+  outline: none;
+}
+.plan-pick:hover .plan-device,
+.plan-pick:focus-visible .plan-device {
+  transform: scale(1.2);
+  stroke: #fff;
+}
+.plan-seen {
+  fill: var(--color-gold);
+  fill-opacity: 0.45;
+}
+.plan-signal {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 1.2;
+  animation: plan-signal 900ms linear both;
+}
+.plan-signal[data-alert] {
+  stroke: #ff6b6b;
+}
+.plan-arm {
+  transform-origin: 206px 408px;
+  transition: transform 700ms var(--ease-out);
+}
+.plan-arm[data-up] {
+  transform: rotate(-78deg);
+}
+
+@keyframes plan-run {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes plan-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes plan-signal {
+  from {
+    stroke-dashoffset: 0.1;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+/* ---- Homepage stage ---- */
+
+.stage-canvas,
+.stage-drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 500ms;
+}
+.stage-canvas {
+  opacity: 0;
+}
+[data-ready] > .stage-canvas {
+  opacity: 1;
+}
+[data-ready] > .stage-drawing {
+  opacity: 0;
+}
+.stage-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.stage-pin > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: var(--color-navy-deep);
+  box-shadow: 0 0 0 2px var(--color-navy-deep);
+  transition: background-color 150ms, color 150ms, transform 240ms var(--ease-out);
+}
+.stage-pin[data-state="pass"] > span {
+  background: #fff;
+  transform: scale(1.25);
+}
+.stage-pin[data-state="alert"] > span {
+  background: var(--color-red);
+  color: #fff;
+  transform: scale(1.25);
+}
+@media (max-width: 639px) {
+  .stage-pin > span {
+    width: 26px;
+    height: 26px;
+  }
+  .stage-pin svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Markers on the sector buildings: in the colour of their system, and pressable. */
+.stage-pin-live {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 6px;
+}
+.stage-pin-live > span {
+  width: 28px;
+  height: 28px;
+  background: var(--tone);
+}
+.stage-pin-live:hover > span {
+  transform: scale(1.2);
+}
+.stage-pin-live[data-state="pass"] > span {
+  box-shadow: 0 0 0 2px var(--color-navy-deep), 0 0 0 5px var(--tone);
+}
+@media (max-width: 639px) {
+  .stage-pin-live > span {
+    width: 24px;
+    height: 24px;
+  }
+  /* With several systems up, plain dots leave room to see the building. */
+  [data-many] .stage-pin-live > span {
+    width: 14px;
+    height: 14px;
+  }
+  [data-many] .stage-pin-live svg {
+    display: none;
+  }
+}
+
+.hero-line {
+  display: block;
+  animation: hero-line 280ms var(--ease-out);
+}
+@keyframes hero-line {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.chapter-time {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--color-gold);
+  transform-origin: left;
+}
+.chapter-time[data-auto] {
+  animation: chapter-time 9s linear both;
+}
+.chapter-time[data-held] {
+  animation-play-state: paused;
+}
+@keyframes chapter-time {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Close views run past the stage; let them fade out before the headline. */
+@media (min-width: 64rem) {
+  .stage {
+    mask-image: linear-gradient(to right, transparent 1%, #000 11%);
+  }
+}

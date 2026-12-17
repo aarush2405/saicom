@@ -1,0 +1,87 @@
+/* Shop display: things are set out once, then lift a little when pointed at. */
+.display-item {
+  animation: set-down 420ms var(--ease-out) both;
+}
+.display-link {
+  position: relative;
+  border-radius: 4px;
+  transition: transform 200ms var(--ease-out);
+}
+/* Small things on a phone still need room for a thumb. */
+.display-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+.display-link img {
+  filter: drop-shadow(0 5px 4px rgb(15 23 51 / 0.28));
+}
+.display-link:hover,
+.display-link:focus-visible {
+  transform: translateY(-4px);
+}
+.display-item:has(.display-link:hover, .display-link:focus-visible) {
+  z-index: 10;
+}
+.display-name {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  width: max-content;
+  max-width: 11rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--color-navy-deep);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 150ms;
+}
+.display-name[data-side="left"] {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.display-name[data-side="right"] {
+  left: 0;
+  transform: none;
+}
+/* Hanging things have no room above them. */
+.display-item[style*="top"] .display-name {
+  bottom: auto;
+  top: calc(100% + 6px);
+}
+.display-link:hover .display-name,
+.display-link:focus-visible .display-name {
+  opacity: 1;
+}
+@keyframes set-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Shelves */
+.shelf {
+  scrollbar-width: none;
+}
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+.shelf-item img {
+  mix-blend-mode: multiply;
+  transition: transform 200ms var(--ease-out);
+}
+.shelf-item:hover img {
+  transform: translateY(-5px);
+}
