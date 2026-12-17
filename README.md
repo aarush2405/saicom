@@ -30,7 +30,7 @@ src/components/   home, plan, about, layout, products, solutions, services, cont
 next.config.ts    Security headers and redirects from old addresses
 ```
 
-`/products/[slug]` serves both the 9 groups and the 137 products. Solution and
+`/products/[slug]` serves both the 9 groups and the products. Solution and
 industry pages pick products by category title, so a renamed category empties
 those sections.
 
@@ -112,6 +112,7 @@ Until then the form offers WhatsApp and email instead.
 | Established 2005 | IndiaMART. Justdial says 2000 |
 | Mulund East | saicom.co.in. Justdial says Mulund West |
 | 137 products, 28 brands, 16 clients | Supplied workbook and logo files |
+| 23 newer products, with specifications | Makers' own product pages, listed in `src/content/additions.ts` |
 
 ## To confirm before launch
 
@@ -131,3 +132,12 @@ Search the code for `TODO(client)`.
 - Specifications for each product. Three have no picture: both AMC plans and
   Systems on Rent
 - A vector logo with a transparent background
+
+## Connecting www.saicom.co.in
+
+Every canonical link, the sitemap and `robots.txt` already use `https://www.saicom.co.in`, so search engines will only treat the site as settled once that domain opens it.
+
+1. Add the domain in the hosting project and point its DNS there. Old addresses (`/product1.html`, `/contact.html` and others) then redirect by themselves; see `next.config.ts`.
+2. Check that `https://` opens without a warning. The old site never answered on `https://`.
+3. Add the domain in Google Search Console and submit `https://www.saicom.co.in/sitemap.xml`.
+4. Put the same name, address, phone number and web address in the Google Business Profile.

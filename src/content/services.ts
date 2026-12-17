@@ -16,6 +16,8 @@
 export type Service = {
   slug: string;
   title: string;
+  /** The page title in search results, in the words people search with. */
+  searchTitle: string;
   /** One line for the index grid. */
   summary: string;
   icon: string;
@@ -32,6 +34,7 @@ export const services: Service[] = [
   {
     slug: "installation",
     title: "Installation",
+    searchTitle: "CCTV and alarm installation, Mumbai",
     summary:
       "New installations surveyed, designed, cabled and commissioned by trained technicians.",
     icon: "Wrench",
@@ -72,6 +75,7 @@ export const services: Service[] = [
   {
     slug: "amc",
     title: "Annual Maintenance Contract",
+    searchTitle: "CCTV and fire alarm AMC in Mumbai",
     summary:
       "Comprehensive and non-comprehensive AMC covering scheduled service and breakdown attendance.",
     icon: "ShieldCheck",
@@ -117,6 +121,7 @@ export const services: Service[] = [
   {
     slug: "maintenance",
     title: "Maintenance & Call-Basis Visits",
+    searchTitle: "CCTV and alarm repair in Mumbai",
     summary:
       "Per-visit service for sites without an AMC: diagnosis, repair and parts as needed.",
     icon: "Settings",
@@ -156,6 +161,7 @@ export const services: Service[] = [
   {
     slug: "rentals",
     title: "Rentals",
+    searchTitle: "Security systems on rent in Mumbai",
     summary:
       "Systems on rent across all brands, surveillance and security without the capital outlay.",
     icon: "CalendarClock",
@@ -195,6 +201,7 @@ export const services: Service[] = [
   {
     slug: "buyback",
     title: "Buyback & Exchange",
+    searchTitle: "Security equipment buyback, Mumbai",
     summary:
       "Buy-back and exchange schemes for all brands. Set working equipment against the cost of an upgrade.",
     icon: "Repeat",

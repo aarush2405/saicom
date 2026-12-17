@@ -7,7 +7,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact us in Mulund East, Mumbai",
   description: `Call ${contact.phone}, email ${contact.email} or visit our office in Mulund East, Mumbai. ${contact.hours}.`,
   alternates: { canonical: "/contact" },
 };

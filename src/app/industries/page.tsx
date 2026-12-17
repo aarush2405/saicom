@@ -7,7 +7,7 @@ import { LinkList } from "@/components/ui/link-list";
 import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
-  title: "Industries",
+  title: "Security systems by type of building",
   description:
     "What security, fire and telecom systems need to do in schools, factories, offices, housing societies, shops, hotels, public buildings, healthcare and data centres.",
   alternates: { canonical: "/industries" },

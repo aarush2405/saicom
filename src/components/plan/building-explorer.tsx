@@ -146,10 +146,10 @@ export function BuildingExplorer({ entries }: { entries: Entry[] }) {
   const several = entries.length > 1;
 
   return (
-    <div className={cn(several && "grid gap-4 lg:grid-cols-12 lg:gap-8")}>
+    <div className={cn(several && "grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8")}>
       {several && (
         <>
-          <label className="block lg:hidden">
+          <label className="block max-md:hidden lg:hidden">
             <span className="font-medium">Type of building</span>
             <span className="mt-2 block rounded-control border border-line-strong bg-paper pr-3">
             <select
@@ -165,7 +165,7 @@ export function BuildingExplorer({ entries }: { entries: Entry[] }) {
             </select>
             </span>
           </label>
-          <div role="group" aria-label="Type of building" className="hidden content-start gap-1 lg:col-span-3 lg:grid xl:col-span-2">
+          <div role="group" aria-label="Type of building" className="swipe content-start gap-1 [--swipe:auto] md:hidden lg:col-span-3 lg:grid xl:col-span-2">
             {entries.map((entry, index) => (
               <button
                 key={entry.building.slug}
@@ -173,7 +173,7 @@ export function BuildingExplorer({ entries }: { entries: Entry[] }) {
                 aria-pressed={index === active}
                 onClick={() => choose(index)}
                 className={cn(
-                  "min-h-12 rounded-control px-4 text-left leading-snug transition-colors",
+                  "min-h-12 rounded-control px-4 text-left leading-snug transition-colors max-md:min-h-11 max-md:border",
                   index === active ? "bg-navy font-medium text-white" : "hover:bg-mist hover:text-navy",
                 )}
               >
@@ -185,7 +185,7 @@ export function BuildingExplorer({ entries }: { entries: Entry[] }) {
       )}
 
       <div className={cn("on-navy overflow-hidden rounded-panel bg-navy-deep text-white", several && "lg:col-span-9 xl:col-span-10")}>
-        <div role="group" aria-label="Systems to show" className="flex flex-wrap gap-2 p-3 sm:p-4">
+        <div role="group" aria-label="Systems to show" className="strip flex flex-wrap gap-2 p-3 sm:p-4 max-md:*:shrink-0">
           <Chip on={!picked.length} onClick={() => pick([])}>
             Show all
           </Chip>
@@ -211,7 +211,7 @@ export function BuildingExplorer({ entries }: { entries: Entry[] }) {
           data-ready={ready ? "" : undefined}
           data-many={shown.filter(Boolean).length > 1 ? "" : undefined}
           className={cn(
-            "stage-plain relative h-84 touch-pan-y select-none overflow-hidden sm:h-110 lg:h-130",
+            "stage-plain relative h-72 touch-pan-y select-none overflow-hidden sm:h-110 lg:h-130",
             ready && "cursor-grab active:cursor-grabbing",
           )}
         >
@@ -261,7 +261,7 @@ export function BuildingExplorer({ entries }: { entries: Entry[] }) {
         </div>
 
         <div className="border-t border-line-invert p-4 sm:p-6">
-          <div className="flex flex-wrap gap-2">
+          <div className="strip flex flex-wrap gap-2 max-md:-mx-4 max-md:px-4 max-md:*:shrink-0">
             {building.systems.map(
               (system, index) =>
                 shown[index] && (

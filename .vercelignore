@@ -1,0 +1,8 @@
+# Not needed to build the site, so not uploaded.
+.claude
+.env*
+assets
+reports
+research_notes
+scripts
+saicom_product_assets.xlsx

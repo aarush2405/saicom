@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MessageCircle, Phone, Search } from "lucide-react";
-import { productGroups, products, servicePlans, shelves } from "@/content/catalogue";
+import { productGroups, products, servicePlans, shelfPhoto, shelves } from "@/content/catalogue";
+import Image from "next/image";
 import { contact } from "@/content/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -64,12 +65,16 @@ export function Catalogue() {
         lede={`${products.length - servicePlans.length} products, plus maintenance and rentals, supplied from Mumbai. We also install and maintain the security, fire and telecom systems.`}
         aside={
           <div className={cn(searching && "max-lg:hidden")}>
-            <ShopDisplay />
+            <Departments />
+            <div className="max-md:hidden">
+              <ShopDisplay />
+            </div>
           </div>
         }
         wideAside
+        shortOnPhone
       >
-        <label htmlFor="catalogue-search" className="font-medium">
+        <label htmlFor="catalogue-search" className="font-medium max-md:sr-only">
           Search the catalogue
         </label>
         <div className="relative mt-2 max-w-xl">
@@ -85,7 +90,7 @@ export function Catalogue() {
             className="h-13 w-full rounded-control border border-transparent bg-paper pl-12 pr-4 text-base text-ink placeholder:text-ink-3"
           />
         </div>
-        <p role="status" className="mt-3 min-h-6 text-white/80">
+        <p role="status" className={cn("mt-3 min-h-6 text-white/80", !searching && "max-md:hidden")}>
           {searching && summary(result)}
         </p>
       </PageHero>
@@ -100,7 +105,7 @@ export function Catalogue() {
         </Container>
       ) : (
         <>
-          <nav aria-label="Departments" className="sticky top-16 z-30 lg:top-18 border-b bg-paper">
+          <nav aria-label="Departments" className="sticky top-14 z-30 md:top-16 lg:top-18 border-b bg-paper">
             <Container className="max-sm:px-0">
               <ul ref={barRef} className="shelf relative flex gap-6 overflow-x-auto max-sm:px-5 lg:justify-between lg:gap-4">
                 {shelves.map(({ slug, short }) => (
@@ -142,6 +147,29 @@ export function Catalogue() {
         </>
       )}
     </>
+  );
+}
+
+/** Phones: the departments as tiles, in place of the shop display. */
+function Departments() {
+  return (
+    <ul className="grid grid-cols-3 gap-2 md:hidden">
+      {shelves.map(({ slug, short, products: [first] }) => {
+        const photo = shelfPhoto(first.slug);
+        return (
+          <li key={slug}>
+            <a href={`#${slug}`} className="flex h-full flex-col rounded-control bg-mist-2 p-2 text-center text-ink active:bg-white">
+              <span className="flex h-16 items-center justify-center">
+                {photo && (
+                  <Image src={photo.src} alt="" width={photo.width} height={photo.height} className="max-h-full w-auto max-w-[80%] object-contain mix-blend-multiply" />
+                )}
+              </span>
+              <span className="mt-2 flex flex-1 items-center justify-center text-sm font-medium leading-tight">{short}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

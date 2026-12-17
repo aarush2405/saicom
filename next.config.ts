@@ -61,6 +61,12 @@ const nextConfig: NextConfig = {
       // Indexed address from the previous site.
       { source: "/contact.html", destination: "/contact", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
+      { source: "/:page(product1|product2).html", destination: "/products", permanent: true },
+      { source: "/:page(services-detail|services).html", destination: "/services", permanent: true },
+      { source: "/:page(career|careers).html", destination: "/careers", permanent: true },
+      { source: "/contact-feedback.html", destination: "/contact", permanent: true },
+      { source: "/about.html", destination: "/about", permanent: true },
+      { source: "/:page(blog|blog-single).html", destination: "/solutions", permanent: true },
       // Placeholder page removed until there are articles to publish.
       { source: "/blog", destination: "/solutions", permanent: false },
     ];

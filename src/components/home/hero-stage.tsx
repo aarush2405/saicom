@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, RotateCw } from "lucide-react";
+import { ArrowRight, Pause, Play, RotateCcw, RotateCw } from "lucide-react";
 import { countDevices, planLayers } from "@/content/plan";
 import { DEVICE_ICON } from "@/components/plan/device-icon";
 import { PlanDrawing } from "@/components/plan/plan-drawing";
@@ -42,6 +42,7 @@ export function HeroStage({
 
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pins = useRef(new Map<string, HTMLElement>());
   const model = useRef<SiteModel | null>(null);
@@ -130,6 +131,14 @@ export function HeroStage({
     };
   }, []);
 
+  /* On phones the systems are a strip to swipe. Keep the one shown in view. */
+  useEffect(() => {
+    const strip = tabsRef.current;
+    const tab = strip?.children[active] as HTMLElement | undefined;
+    if (strip && tab && strip.scrollWidth > strip.clientWidth)
+      strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+  }, [active]);
+
   const drag = useDragTurn((degrees) => model.current?.turn(degrees), ready);
 
   const onChapterKey = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -154,15 +163,16 @@ export function HeroStage({
 
   return (
     <div ref={rootRef} className="on-navy relative flex flex-col bg-navy-deep text-white lg:h-[min(100svh-4.5rem,54rem)] lg:min-h-160">
-      <div className="relative flex min-h-0 flex-1 flex-col">
-        <Container className="pointer-events-none relative z-10 flex flex-1 items-center pb-6 pt-10 lg:py-8">
+      {/* Phones: the model, then the systems, then the words. Wider: words beside the model, systems below. */}
+      <div className="contents md:relative md:flex md:min-h-0 md:flex-1 md:flex-col">
+        <Container className="pointer-events-none relative z-10 flex flex-1 items-center pt-5 max-md:order-3 md:pb-6 md:pt-10 lg:py-8">
           <div className="pointer-events-auto max-w-xl lg:w-5/12">
-            <h1 className="min-h-[4lh] text-hero leading-[1.06] tracking-[-0.025em] max-[359px]:min-h-[5lh] lg:flex lg:flex-col lg:justify-end">
+            <h1 className="min-h-[4lh] text-hero leading-[1.06] tracking-[-0.025em] max-md:min-h-[3lh] max-md:text-[1.75rem] max-md:leading-[1.14] max-md:tracking-[-0.015em] max-[379px]:min-h-[4lh] lg:flex lg:flex-col lg:justify-end">
               <span key={opening ? "opening" : layer.slug} className={opening ? undefined : "hero-line"}>
                 {opening ? headline : layer.headline}
               </span>
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-white/80">{lede}</p>
+            <p className="mt-3 leading-relaxed text-white/80 md:mt-5 md:text-lg">{lede}</p>
             {children}
           </div>
         </Container>
@@ -172,7 +182,7 @@ export function HeroStage({
           data-ready={ready ? "" : undefined}
           {...drag}
           className={cn(
-            "stage relative h-80 touch-pan-y select-none overflow-hidden sm:h-110 lg:absolute lg:inset-y-0 lg:left-[42%] lg:right-0 lg:h-auto",
+            "stage relative h-[clamp(14rem,36svh,20rem)] touch-pan-y select-none overflow-hidden max-md:order-1 md:h-110 lg:absolute lg:inset-y-0 lg:left-[42%] lg:right-0 lg:h-auto",
             ready && "cursor-grab active:cursor-grabbing",
           )}
         >
@@ -203,7 +213,7 @@ export function HeroStage({
         </div>
 
         {ready && (
-          <div className="fade-in absolute bottom-3 right-4 z-10 flex gap-2 lg:right-8">
+          <div className="fade-in absolute right-3 top-3 z-10 flex gap-2 md:bottom-3 md:right-4 md:top-auto lg:right-8">
             <button type="button" onClick={() => model.current?.turn(-25)} className={cn(iconButton, "bg-navy-deep")} aria-label="Turn the model left">
               <RotateCcw className="size-5" strokeWidth={1.5} aria-hidden />
             </button>
@@ -214,26 +224,10 @@ export function HeroStage({
         )}
       </div>
 
-      <div className="relative z-10 border-t border-line-invert bg-navy-deep">
-        {/* Phones: one system at a time */}
-        <div className="flex items-center gap-2 px-5 pt-4 sm:px-8 lg:hidden">
-          <button type="button" onClick={() => go(active - 1)} className={iconButton} aria-label="Previous system">
-            <ChevronLeft className="size-5" strokeWidth={1.5} aria-hidden />
-          </button>
-          <p className="relative flex h-11 min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden rounded-control bg-white/8 font-medium">
-            <span className="font-mono text-[0.8125rem] text-gold">{active + 1} / 8</span>
-            {layer.short}
-            <Timer key={active} auto={auto && !still} held={!moving} onEnd={() => go(active + 1, false)} />
-          </p>
-          <button type="button" onClick={() => go(active + 1)} className={iconButton} aria-label="Next system">
-            <ChevronRight className="size-5" strokeWidth={1.5} aria-hidden />
-          </button>
+      <div className="contents md:relative md:z-10 md:block md:border-t md:border-line-invert md:bg-navy-deep">
+        <Container className="relative z-10 flex items-center gap-2 border-line-invert max-md:order-2 max-md:border-y max-md:py-2 max-md:pr-0 md:gap-3 md:pt-4 xl:[@media(max-height:50rem)]:pr-48">
           {pause}
-        </div>
-
-        <Container className="hidden items-center gap-3 pt-4 lg:flex xl:[@media(max-height:50rem)]:pr-48">
-          {pause}
-          <div role="group" aria-label="Choose a system to show on the model" onKeyDown={onChapterKey} className="grid flex-1 grid-cols-8 gap-1">
+          <div ref={tabsRef} role="group" aria-label="Choose a system to show on the model" onKeyDown={onChapterKey} className="shelf relative flex min-w-0 flex-1 gap-1 overflow-x-auto max-md:pr-5 lg:grid lg:grid-cols-8 lg:overflow-visible">
             {planLayers.map((option, index) => (
               <button
                 key={option.slug}
@@ -241,7 +235,7 @@ export function HeroStage({
                 aria-pressed={index === active}
                 onClick={() => go(index)}
                 className={cn(
-                  "relative flex h-11 items-center justify-center gap-2 overflow-hidden rounded-control text-[0.9375rem] transition-colors",
+                  "relative flex h-11 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-control px-4 text-[0.9375rem] lg:px-0 transition-colors",
                   index === active ? "bg-white/12 font-medium text-white" : "text-white/75 hover:bg-white/8 hover:text-white",
                 )}
               >
@@ -255,7 +249,7 @@ export function HeroStage({
           </div>
         </Container>
 
-        <Container className="flex flex-col gap-x-8 pb-5 pt-3 lg:min-h-18 lg:flex-row lg:items-center lg:justify-between lg:pr-48">
+        <Container className="flex flex-col gap-x-8 pb-5 pt-5 max-md:order-4 md:pt-3 lg:min-h-18 lg:flex-row lg:items-center lg:justify-between lg:pr-48">
           <p aria-live={auto ? "off" : "polite"} className="min-h-24 text-[0.9375rem] leading-normal text-white/80 sm:min-h-12 lg:min-h-0">
             <span className="font-medium text-white">{counts}.</span> {layer.note}
           </p>

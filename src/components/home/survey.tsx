@@ -47,7 +47,7 @@ export function Survey({ titles }: { titles: string[] }) {
   const shown = hovered ?? chosen;
 
   return (
-    <div ref={ref} className="grid overflow-hidden rounded-panel bg-navy-deep lg:grid-cols-12">
+    <div ref={ref} className="grid grid-cols-1 overflow-hidden rounded-panel bg-navy-deep lg:grid-cols-12">
       <div className="on-navy p-3 sm:p-6 lg:col-span-7 lg:order-2 lg:self-center">
         <PlanDrawing
           lit={shown === null ? EVERY.slice(0, placed) : [shown]}
@@ -66,16 +66,16 @@ export function Survey({ titles }: { titles: string[] }) {
             Show all
           </button>
         </p>
-        <ul onPointerLeave={() => setHovered(null)}>
+        <ul tabIndex={-1} onPointerLeave={() => setHovered(null)} className="strip snap-x scroll-px-2 max-md:gap-2 max-md:p-2">
           {planLayers.map((layer, index) => (
-            <li key={layer.slug} className="border-b last:border-b-0">
+            <li key={layer.slug} className="border-b last:border-b-0 max-md:w-[62%] max-md:shrink-0 max-md:snap-start max-md:overflow-hidden max-md:rounded-control max-md:border max-md:last:border-b">
               <button
                 type="button"
                 aria-pressed={chosen === index}
                 onClick={() => setChosen(chosen === index ? null : index)}
                 onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(index)}
                 className={cn(
-                  "flex min-h-14 w-full items-baseline gap-3 px-4 py-2.5 text-left transition-colors",
+                  "flex min-h-14 w-full items-baseline max-md:h-full gap-3 px-4 py-2.5 text-left transition-colors",
                   chosen === index ? "bg-navy text-white" : "hover:bg-mist",
                 )}
               >

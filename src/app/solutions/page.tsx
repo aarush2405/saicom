@@ -6,7 +6,7 @@ import { LinkList } from "@/components/ui/link-list";
 import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
-  title: "Solutions",
+  title: "Security, fire and telecom systems",
   description:
     "CCTV, fire and safety, access control, gate automation, networking, automation and AV, attendance, and EPABX systems from Saicom Technologies, Mumbai.",
   alternates: { canonical: "/solutions" },

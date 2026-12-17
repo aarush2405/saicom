@@ -61,6 +61,12 @@ def cut_out(photo, keep):
 os.makedirs(os.path.join(OUT, "cut"), exist_ok=True)
 with open(os.path.join(ROOT, "src", "content", "_generated.json"), encoding="utf-8") as f:
     products = json.load(f)["products"]
+# Products listed in additions.ts have a photo here but no row in the workbook.
+known = {product["slug"] for product in products}
+for name in sorted(os.listdir(os.path.join(PUB, "products"))):
+    slug = os.path.splitext(name)[0]
+    if slug not in known:
+        products.append({"slug": slug, "image": f"/products/{name}"})
 
 sizes, cuts = {}, {}
 for product in products:

@@ -8,6 +8,8 @@ import { brands, type Partner } from "@/content/partners";
 
 const CATEGORY_WORDS: Record<string, string> = {
   "CCTV CAMERA": "cctv security surveillance video",
+  "Wi-Fi Cameras": "cctv security surveillance video wireless ip home baby monitor ezykam",
+  "4G & Solar Cameras": "cctv security surveillance video wireless sim mobile outdoor farm construction site ezykam",
   "Building Intercom Security System": "entryphone doorphone bell society",
   "Access Control System": "entry door card reader",
   "Electronic Door Lock": "digital latch",
@@ -39,6 +41,16 @@ const PRODUCT_WORDS: Record<string, string> = {
   "nas-box": "storage recorder",
   "mobile-dvr-gps-4g": "vehicle bus recorder",
   "video-door-phone-4inch-7inch": "vdp doorbell",
+  "ip-video-door-phone-with-app": "vdp doorbell",
+  "body-worn-camera": "bodycam guard police",
+  "body-worn-camera-long-recording": "bodycam guard police",
+  "ai-edge-box": "artificial intelligence analytics",
+  "radar-vehicle-sensor-for-boom-barrier": "loop detector",
+  "face-and-palm-attendance-machine": "biometric vein",
+  "face-recognition-door-controller": "biometric",
+  "long-distance-wireless-bridge": "ptp point wifi",
+  "android-video-desk-phone": "voip conference",
+  "wi-fi-6-cordless-ip-phone": "voip wireless",
   "guard-walkie-talkie": "radio",
   "flap-barrier": "turnstile",
   "swing-barrier": "turnstile",
@@ -103,7 +115,7 @@ const split = (text: string) => normal(text).split(" ").filter(Boolean).map(sing
 const index = products.map((product) => ({
   product,
   name: split(product.name),
-  more: split(`${product.category} ${CATEGORY_WORDS[product.category] ?? ""} ${PRODUCT_WORDS[product.slug] ?? ""}`),
+  more: split(`${product.category} ${CATEGORY_WORDS[product.category] ?? ""} ${PRODUCT_WORDS[product.slug] ?? ""} ${product.models?.join(" ") ?? ""}`),
 }));
 const vocabulary = [...new Set(index.flatMap(({ name, more }) => [...name, ...more]))].filter((w) => w.length > 3);
 

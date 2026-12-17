@@ -6,7 +6,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About us, Mulund East, Mumbai",
   description:
     "Saicom Technologies began in telecommunications and now works across electronic security, IP systems, fire and safety, and home and office automation in Mumbai.",
   alternates: { canonical: "/about" },

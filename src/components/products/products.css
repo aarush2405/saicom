@@ -72,12 +72,6 @@
 }
 
 /* Shelves */
-.shelf {
-  scrollbar-width: none;
-}
-.shelf::-webkit-scrollbar {
-  display: none;
-}
 .shelf-item img {
   mix-blend-mode: multiply;
   transition: transform 200ms var(--ease-out);

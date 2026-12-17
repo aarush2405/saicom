@@ -11,6 +11,7 @@ import { services } from "@/content/services";
 import { contact, site } from "@/content/site";
 import { solutions } from "@/content/solutions";
 import { HeroStage } from "@/components/home/hero-stage";
+import { JsonLd } from "@/components/json-ld";
 import { Survey } from "@/components/home/survey";
 import { BuildingExplorer } from "@/components/plan/building-explorer";
 import { RecordingCalculator } from "@/components/plan/recording-calculator";
@@ -21,7 +22,21 @@ import { ButtonLink } from "@/components/ui/button";
 import { LinkList } from "@/components/ui/link-list";
 import { Section } from "@/components/ui/section";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  description:
+    "Saicom Technologies supplies, installs and maintains CCTV, fire alarms, access control, gates and EPABX systems from its office in Mulund East, Mumbai.",
+  title: { absolute: "CCTV, fire alarm and access control in Mumbai | Saicom" },
+  alternates: { canonical: "/" },
+};
+
+/** Gives search engines the site's name, which they show above the result. */
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  alternateName: site.shortName,
+  url: `${site.url}/`,
+};
 
 export default function HomePage() {
   return (
@@ -31,11 +46,11 @@ export default function HomePage() {
         headline="Cameras, alarms, doors and phones for your building, from one company"
         lede="Saicom Technologies supplies, installs and maintains security, fire and telecom systems. Our office is in Mulund East, Mumbai."
       >
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row md:mt-8">
           <ButtonLink href="/contact?intent=survey#enquiry" variant="invert">
             Request a survey
           </ButtonLink>
-          <ButtonLink href={contact.phoneHref} variant="outline-invert" className="tabular-nums">
+          <ButtonLink href={contact.phoneHref} variant="outline-invert" className="tabular-nums max-md:hidden">
             <Phone className="size-5" strokeWidth={1.5} aria-hidden />
             {contact.phone}
           </ButtonLink>
@@ -45,6 +60,7 @@ export default function HomePage() {
       <Section title="Eight systems we work with" lede="Numbered as they are on the model above.">
         <LinkList
           columns={2}
+          phone="tiles"
           items={solutions.map((solution, index) => ({
             href: `/solutions/${solution.slug}`,
             title: solution.title,
@@ -60,11 +76,11 @@ export default function HomePage() {
         lede="What goes where, and how many. Choose a line on the sheet to see it on the plan."
       >
         <Survey titles={solutions.map(({ title }) => title)} />
-        <div className="steps relative mt-14">
-          <span className="steps-cable absolute bg-gold max-lg:bottom-4 max-lg:left-[0.9375rem] max-lg:top-4 max-lg:w-0.5 lg:left-4 lg:right-[20%] lg:top-[0.9375rem] lg:h-0.5" aria-hidden />
-          <ol className="relative grid gap-8 lg:grid-cols-4">
+        <div className="steps relative mt-6 md:mt-14">
+          <span className="steps-cable absolute bg-gold max-md:hidden max-lg:bottom-4 max-lg:left-[0.9375rem] max-lg:top-4 max-lg:w-0.5 lg:left-4 lg:right-[20%] lg:top-[0.9375rem] lg:h-0.5" aria-hidden />
+          <ol tabIndex={-1} className="swipe relative grid gap-8 [--swipe:76%] lg:grid-cols-4">
             {steps.map((step, index) => (
-              <li key={step.title} className="flex gap-4 lg:block">
+              <li key={step.title} className="flex gap-4 max-md:rounded-card max-md:border max-md:bg-paper max-md:p-4 lg:block">
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-navy font-mono text-sm text-white">
                   {index + 1}
                 </span>
@@ -104,6 +120,7 @@ export default function HomePage() {
       >
         <LinkList
           columns={2}
+          phone="lines"
           items={[
             ...services.map((service) => ({
               href: `/services/${service.slug}`,
@@ -125,7 +142,7 @@ export default function HomePage() {
           </ButtonLink>
         }
       >
-        <ProductGrid products={featuredProducts} />
+        <ProductGrid products={featuredProducts} swipe />
       </Section>
 
       <Section
@@ -136,9 +153,9 @@ export default function HomePage() {
           </Link>
         }
       >
-        <LogoGrid items={clients} />
-        <h3 className="mb-4 mt-14 text-xl leading-tight">Brands we supply</h3>
-        <LogoGrid items={brands} small />
+        <LogoGrid items={clients} swipe />
+        <h3 className="mb-4 mt-8 text-xl md:mt-14 leading-tight">Brands we supply</h3>
+        <LogoGrid items={brands} small swipe />
       </Section>
 
       <Section tone="mist">
@@ -150,7 +167,7 @@ export default function HomePage() {
               About Saicom
             </ButtonLink>
           </div>
-          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7">
+          <dl className="grid gap-x-10 max-md:hidden gap-y-8 sm:grid-cols-2 lg:col-span-7">
             {about.whySaicom.slice(0, 4).map((reason) => (
               <div key={reason.heading}>
                 <dt className="font-medium">{reason.heading}</dt>
@@ -160,6 +177,7 @@ export default function HomePage() {
           </dl>
         </div>
       </Section>
+      <JsonLd data={website} />
     </>
   );
 }

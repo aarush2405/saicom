@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
-  title: "Brands",
+  title: "CCTV, fire and telecom brands",
   description: `The ${brands.length} brands of security, fire, networking and telecom equipment that Saicom Technologies supplies.`,
   alternates: { canonical: "/brands" },
 };

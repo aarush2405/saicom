@@ -28,12 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   paths.add("/privacy");
   paths.add("/terms");
 
-  const now = new Date();
-
-  return [...paths].map((path) => ({
-    url: `${site.url}${path === "/" ? "" : path}`,
-    lastModified: now,
-    changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : path.split("/").length > 2 ? 0.6 : 0.8,
-  }));
+  /* No dates: a build date on every page tells search engines nothing true. */
+  return [...paths].map((path) => ({ url: `${site.url}${path === "/" ? "" : path}` }));
 }

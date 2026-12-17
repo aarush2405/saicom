@@ -4,6 +4,7 @@ import { getProductsByCategories } from "@/content/catalogue";
 import { industries } from "@/content/industries";
 import { site } from "@/content/site";
 import { getSolution, solutions } from "@/content/solutions";
+import { pageDescription } from "@/lib/page-title";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/layout/page-hero";
 import { ProductGrid } from "@/components/products/product-card";
@@ -27,8 +28,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const solution = getSolution((await params).slug);
   if (!solution) return {};
   return {
-    title: solution.title,
-    description: solution.summary,
+    title: solution.searchTitle,
+    description: pageDescription(solution.summary, `Supplied, installed and maintained by ${site.name}, Mumbai.`),
     alternates: { canonical: `/solutions/${solution.slug}` },
   };
 }

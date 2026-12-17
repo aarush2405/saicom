@@ -1,6 +1,8 @@
+import { OFF_GRID_CAMERAS, WIFI_CAMERAS } from "./additions";
+
 /**
  * How /products is laid out: by what a building owner is looking for, rather
- * than by workbook group (which files 61 of the 137 products under "Security
+ * than by workbook group (which files nearly half the products under "Security
  * Systems"). `categories` are workbook categories, verbatim. `first` leads the
  * shelf; `last` holds photos that show a scene, a hand or the wrong item.
  */
@@ -15,9 +17,35 @@ export type Department = {
   system?: string;
   first: string[];
   last?: string[];
+  /** A shelf picked by product, which stand on their own shelves as well. */
+  only?: string[];
 };
 
+const NEW = [
+  "wi-fi-outdoor-dome-pan-tilt-camera",
+  "face-and-palm-attendance-machine",
+  "ip-video-door-phone-with-app",
+  "wi-fi-7-ceiling-access-point",
+  "solar-power-kit-for-cameras",
+  "body-worn-camera",
+  "face-recognition-door-controller",
+  "android-video-desk-phone",
+  "long-distance-wireless-bridge",
+  "ai-edge-box",
+  "radar-vehicle-sensor-for-boom-barrier",
+  "wi-fi-6-cordless-ip-phone",
+];
+
 export const departments: Department[] = [
+  {
+    slug: "new",
+    title: "New in the catalogue",
+    short: "New",
+    line: "Added this month, from makers we already supply.",
+    categories: [],
+    first: NEW,
+    only: NEW,
+  },
   {
     slug: "cameras",
     title: "Cameras and burglar alarms",
@@ -26,6 +54,24 @@ export const departments: Department[] = [
     categories: ["CCTV CAMERA", "Intrusion Alarm System (Work & Home)"],
     system: "cctv",
     first: ["bullet-camera", "dome-camera", "speed-dome-camera", "panoramic-cctv-camera", "nvr-system-04-to-64-channel", "intruder-alarm-system-wireless"],
+  },
+  {
+    slug: "wi-fi-cameras",
+    title: "Wi-Fi cameras",
+    short: "Wi-Fi cameras",
+    line: "For homes, shops and small offices. No recorder needed, and you watch from your phone.",
+    categories: [WIFI_CAMERAS],
+    system: "cctv",
+    first: ["wi-fi-indoor-pan-tilt-camera", "wi-fi-outdoor-dome-pan-tilt-camera", "wi-fi-compact-indoor-camera", "wi-fi-outdoor-pan-tilt-camera", "wi-fi-indoor-round-pan-tilt-camera", "wi-fi-indoor-colour-night-vision-camera"],
+  },
+  {
+    slug: "4g-cameras",
+    title: "4G and solar cameras",
+    short: "4G and solar",
+    line: "For building sites, farms and far gates, where there is no broadband or no mains supply.",
+    categories: [OFF_GRID_CAMERAS],
+    system: "cctv",
+    first: ["4g-outdoor-pan-tilt-camera", "4g-bullet-camera", "4g-dome-camera", "solar-power-kit-for-cameras"],
   },
   {
     slug: "fire",

@@ -14,6 +14,8 @@
 export type Solution = {
   slug: string;
   title: string;
+  /** The page title in search results, in the words people search with. */
+  searchTitle: string;
   /** One line. Appears under the title in the homepage grid card. */
   summary: string;
   /** Concrete capability list — what Saicom actually delivers on this pillar. */
@@ -38,6 +40,7 @@ export const solutions: Solution[] = [
   {
     slug: "cctv",
     title: "CCTV & Surveillance",
+    searchTitle: "CCTV camera installation in Mumbai",
     summary:
       "IP, PTZ, panoramic and thermal cameras, with the recorders, storage and monitoring behind them.",
     capabilities: [
@@ -60,7 +63,7 @@ export const solutions: Solution[] = [
       { title: "Room to grow", body: "Channel and storage headroom sized for the next phase, not just today's camera count." },
       { title: "Serviced after handover", body: "Trained engineers and technicians who can maintain what was installed." },
     ],
-    catalogueCategories: ["CCTV CAMERA"],
+    catalogueCategories: ["CCTV CAMERA", "Wi-Fi Cameras", "4G & Solar Cameras"],
     faqs: [
       {
         question: "How many days of footage will I be able to keep?",
@@ -87,6 +90,7 @@ export const solutions: Solution[] = [
   {
     slug: "fire-safety",
     title: "Fire & Safety",
+    searchTitle: "Fire alarm systems in Mumbai",
     summary:
       "Conventional and addressable detection, suppression and voice evacuation, from a single extinguisher to a hydrant system.",
     capabilities: [
@@ -130,6 +134,7 @@ export const solutions: Solution[] = [
   {
     slug: "access-control",
     title: "Access Control",
+    searchTitle: "Access control systems in Mumbai",
     summary:
       "Biometric, face, palm and card credentials tied into one policy across every door on site.",
     capabilities: [
@@ -173,6 +178,7 @@ export const solutions: Solution[] = [
   {
     slug: "gate-automation",
     title: "Gate & Perimeter",
+    searchTitle: "Boom barriers and turnstiles in Mumbai",
     summary:
       "Boom barriers, turnstiles, bollards and screening that control who reaches the building at all.",
     capabilities: [
@@ -216,6 +222,7 @@ export const solutions: Solution[] = [
   {
     slug: "networking",
     title: "Networking & IT",
+    searchTitle: "Office networking and Wi-Fi, Mumbai",
     summary:
       "The switching, Wi-Fi, servers and surveillance-grade storage everything else depends on.",
     capabilities: [
@@ -260,6 +267,7 @@ export const solutions: Solution[] = [
   {
     slug: "automation",
     title: "Automation & AV",
+    searchTitle: "Home automation and AV in Mumbai",
     summary:
       "Home, office and boardroom control: lighting, climate, displays and conferencing on one interface.",
     capabilities: [
@@ -308,6 +316,7 @@ export const solutions: Solution[] = [
   {
     slug: "attendance",
     title: "Time & Attendance",
+    searchTitle: "Biometric attendance in Mumbai",
     summary:
       "Attendance by fingerprint, face or phone, with the records ready for payroll.",
     capabilities: [
@@ -351,6 +360,7 @@ export const solutions: Solution[] = [
   {
     slug: "telecom",
     title: "EPABX & Telecom",
+    searchTitle: "EPABX and IP phones in Mumbai",
     summary:
       "Analog, digital and IP telephony with conferencing, voice logging and IVR. This is where Saicom began.",
     capabilities: [

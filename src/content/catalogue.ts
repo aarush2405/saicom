@@ -1,9 +1,11 @@
 import generated from "./_generated.json";
 import shelf from "./_shelf.json";
+import { addedProducts } from "./additions";
+import { productLines } from "./product-lines";
 import { departments } from "./departments";
 
 /**
- * Product catalogue — 137 products across 9 groups, migrated from the client's
+ * Product catalogue: 137 products in 9 groups migrated from the client's
  * asset workbook (`saicom_product_assets.xlsx`) together with the matching
  * photography.
  *
@@ -12,7 +14,9 @@ import { departments } from "./departments";
  * because they carry the existing site's search value.
  *
  * The workbook supplies no prose descriptions, so a product's descriptive line
- * is its category — the real value from the sheet rather than invented copy.
+ * is its category, the real value from the sheet rather than invented copy.
+ *
+ * Newer products, with makers, models and specifications, are in `additions.ts`.
  */
 
 export type Product = {
@@ -28,6 +32,14 @@ export type Product = {
   image: string | null;
   width?: number;
   height?: number;
+  /** What it does, in a sentence. */
+  about?: string;
+  /* Only on products from `additions.ts`. */
+  maker?: string;
+  models?: string[];
+  facts?: [label: string, value: string][];
+  /** The maker's page the facts came from. */
+  source?: string;
 };
 
 /**
@@ -36,15 +48,37 @@ export type Product = {
  */
 const WRONG_PHOTO = new Set(["wi-fi-routers"]);
 
-export const products = (generated.products as Product[]).map((product) =>
-  WRONG_PHOTO.has(product.slug) ? { ...product, image: null } : product,
-);
+/** The workbook writes abbreviations every which way; these are the usual forms. */
+const tidyName = (name: string) =>
+  name
+    .replace(/\b(Uhf|Rfid|Epabx|Usb|Gps|Ups|Led|Av|Ai|Id)\b/g, (word) => word.toUpperCase())
+    .replace("DOME", "Dome")
+    .replace("Wi-fi", "Wi-Fi")
+    .replace("4g", "4G")
+    .replace("Co2", "CO2")
+    .replace("FPa", "PA")
+    .replace("(T.V)", "(TV)")
+    .replace("Invertors", "Inverters")
+    .replace("Detector Dfmd", "Detector (DFMD)")
+    .replace("4inch 7inch", "(4 and 7 inch)")
+    .replace(/(\w)\/ /g, "$1 / ")
+    .replace("Paper- Plastic", "Paper and Plastic");
+
+export const products: Product[] = [
+  ...(generated.products as Product[]).map((product) => ({
+    ...product,
+    name: tidyName(product.name),
+    about: productLines[product.slug],
+    ...(WRONG_PHOTO.has(product.slug) && { image: null }),
+  })),
+  ...addedProducts,
+];
 
 export const productCount = products.length;
 
 export const productsWithImages = products.filter((p) => p.image);
 
-/** Every product photo the client supplied is 600×400. */
+/** Every product photo is 600×400. */
 export const PRODUCT_IMAGE_RATIO = "3 / 2";
 
 /**
@@ -93,6 +127,7 @@ export type ProductGroup = {
   /** Navigation label. */
   shortTitle: string;
   count: number;
+  products: Product[];
   categories: { title: string; products: Product[] }[];
 };
 
@@ -119,6 +154,7 @@ export const productGroups: ProductGroup[] = (() => {
       title,
       shortTitle: GROUP_SHORT[title] ?? title,
       count: groupProducts.length,
+      products: groupProducts,
       categories: [...byCategory].map(([categoryTitle, items]) => ({
         title: categoryTitle,
         products: items,
@@ -189,14 +225,16 @@ export const cutOut = (slug: string) =>
   cuts[slug] && { src: `/shelf/cut/${slug}.webp`, width: cuts[slug][0], height: cuts[slug][1] };
 
 export const shelves = departments.map((department) => {
-  const { first, last = [], categories } = department;
+  const { first, last = [], categories, only } = department;
   const rank = ({ slug }: Product) => {
     const at = first.indexOf(slug);
     return at >= 0 ? at : last.includes(slug) ? 100 : 50;
   };
   return {
     ...department,
-    products: products.filter((p) => categories.includes(p.category)).sort((a, b) => rank(a) - rank(b)),
+    products: products
+      .filter((p) => (only ? only.includes(p.slug) : categories.includes(p.category)))
+      .sort((a, b) => rank(a) - rank(b)),
   };
 });
 

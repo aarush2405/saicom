@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { getService, services } from "@/content/services";
 import { site } from "@/content/site";
+import { pageDescription } from "@/lib/page-title";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/layout/page-hero";
 import { ButtonLink } from "@/components/ui/button";
@@ -22,8 +23,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const service = getService((await params).slug);
   if (!service) return {};
   return {
-    title: service.title,
-    description: service.summary,
+    title: service.searchTitle,
+    description: pageDescription(service.summary, `From ${site.name}, Mulund East, Mumbai.`),
     alternates: { canonical: `/services/${service.slug}` },
   };
 }

@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { PhoneBar } from "@/components/layout/phone-bar";
 import "./globals.css";
 
 /** Self-hosted by Next.js at build time, so no request goes to Google Fonts. */
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
 
 const organisation = {
   "@context": "https://schema.org",
@@ -67,6 +68,7 @@ const organisation = {
     opens: "10:00",
     closes: "18:30",
   },
+  areaServed: { "@type": "City", name: "Mumbai" },
   sameAs: [contact.social.facebook],
 };
 
@@ -84,6 +86,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <SiteFooter />
         <WhatsAppButton />
+        <PhoneBar />
         <JsonLd data={organisation} />
       </body>
     </html>

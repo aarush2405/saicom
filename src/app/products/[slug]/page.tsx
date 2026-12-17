@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { pageDescription, productTitle } from "@/lib/page-title";
 import { MessageCircle } from "lucide-react";
 import {
   categoryLabel,
@@ -41,18 +42,28 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const group = groupBySlug.get(slug);
   if (group) {
     return {
-      title: group.shortTitle,
-      description: `${group.count} products supplied by ${site.name}: ${group.categories.map((c) => c.title).join(", ")}.`,
+      title: productTitle(group.shortTitle),
+      description: pageDescription(
+        `${group.count} products supplied and supported by ${site.name}, Mumbai.`,
+        `Includes ${group.products.slice(0, 2).map((p) => p.name).join(" and ")}.`,
+        "Ask for a quote.",
+      ),
       alternates,
     };
   }
   const product = getProduct(slug);
   if (!product) return {};
   return {
-    title: product.name,
-    description: `${product.name} (${categoryLabel(product)}), supplied by ${site.name}, Mumbai. Call ${contact.phone} for models and a quote.`,
+    title: productTitle(product.name),
+    description: pageDescription(
+      product.about ?? `${product.name}, supplied by ${site.name}, Mumbai.`,
+      ...(product.maker ? [`${product.maker} ${product.models?.map((m) => m.replace(/ \(.*/, "")).join(", ")}.`] : []),
+      `Ask ${site.name}, Mumbai, for a quote.`,
+    ),
     alternates,
-    openGraph: product.image ? { images: [{ url: product.image }] } : undefined,
+    openGraph: product.image
+      ? { type: "website", locale: "en_IN", siteName: site.name, images: [{ url: product.image, width: 600, height: 400, alt: product.name }] }
+      : undefined,
   };
 }
 
@@ -135,7 +146,7 @@ function ProductView({ product }: { product: Product }) {
     <>
       <PageHero
         title={product.name}
-        lede={label}
+        lede={product.about ?? label}
         trail={[...trail, ...(group ? [{ label: group.shortTitle, href: `/products/${group.slug}` }] : [])]}
         aside={
           product.image && (
@@ -161,14 +172,48 @@ function ProductView({ product }: { product: Product }) {
         </div>
       </PageHero>
 
-      <Section>
+      {product.facts && product.models && (
+        <Section>
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <h2 className="text-section leading-tight tracking-[-0.015em]">{product.models.length > 1 ? "Models" : "Model"}</h2>
+              <p className="mt-3 text-ink-2">Made by {product.maker}.</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {product.models.map((model) => (
+                  <li key={model} className="rounded-control border bg-mist px-3 py-2 font-mono text-[0.9375rem]">
+                    {model}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="lg:col-span-7">
+              <h2 className="text-section leading-tight tracking-[-0.015em]">Specification</h2>
+              <dl className="mt-4 border-t">
+                {product.facts.map(([term, value]) => (
+                  <div key={term} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-b py-3">
+                    <dt className="text-ink-2">{term}</dt>
+                    <dd className="font-medium">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-[0.9375rem] text-ink-2">
+                From the maker&rsquo;s published figures. Makers change models, so we confirm what is available with your quote.
+              </p>
+            </div>
+          </div>
+        </Section>
+      )}
+
+      <Section tone={product.facts ? "mist" : undefined}>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <h2 className="text-section leading-tight tracking-[-0.015em]">What to tell us</h2>
             <p className="mt-3 text-ink-2">
               {service
                 ? "We quote for each site. These answers get you a quote sooner."
-                : "Models vary, so ask for the specification with your quote. These answers let us suggest the right one."}
+                : product.facts
+                  ? "These answers let us check that it suits your building, or suggest another."
+                  : "Models vary, so ask for the specification with your quote. These answers let us suggest the right one."}
             </p>
             <ul className="mt-5 list-disc space-y-2 pl-5 text-ink-2 marker:text-ink-3">
               {(service ? ASK_SERVICE[service.slug] : ASK_PRODUCT).map((line) => (
@@ -211,7 +256,7 @@ function ProductView({ product }: { product: Product }) {
 
       {related.length > 0 && (
         <Section
-          tone="mist"
+          tone={product.facts ? "paper" : "mist"}
           title={`More in ${label}`}
           action={
             group && (

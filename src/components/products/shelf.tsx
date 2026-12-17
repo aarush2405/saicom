@@ -19,15 +19,15 @@ export function Shelf({ shelf }: { shelf: (typeof shelves)[number] }) {
   const system = shelf.system ? getSolution(shelf.system) : undefined;
   const more = products.length > FIRST;
   return (
-    <section id={slug} aria-labelledby={`${slug}-title`} className="scroll-mt-36 pt-12 lg:pt-16">
+    <section id={slug} aria-labelledby={`${slug}-title`} className="scroll-mt-28 pt-10 md:scroll-mt-36 md:pt-12 lg:pt-16">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
         <div className="max-w-2xl">
           <h2 id={`${slug}-title`} className="text-section leading-tight tracking-[-0.015em]">
             {title}
           </h2>
-          <p className="mt-2 text-lg text-ink-2">{line}</p>
+          <p className="mt-1 text-ink-2 md:mt-2 md:text-lg">{line}</p>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-3">
+        <div className="flex shrink-0 flex-wrap items-center gap-3 max-md:hidden">
           {more && (
             <button
               type="button"
@@ -38,13 +38,13 @@ export function Shelf({ shelf }: { shelf: (typeof shelves)[number] }) {
               {open ? "Show fewer" : `See all ${products.length}`}
             </button>
           )}
-          <ButtonLink variant="outline" href={`/contact?department=${slug}#enquiry`}>Ask for a quote</ButtonLink>
+          {!shelf.only && <ButtonLink variant="outline" href={`/contact?department=${slug}#enquiry`}>Ask for a quote</ButtonLink>}
         </div>
       </div>
 
       <ul
         tabIndex={-1}
-        className="shelf mt-6 flex snap-x scroll-px-5 overflow-x-auto max-sm:-mx-5 max-sm:px-5 sm:grid sm:grid-cols-3 sm:gap-y-8 sm:overflow-visible lg:grid-cols-6"
+        className="shelf mt-4 flex md:mt-6 snap-x scroll-px-5 overflow-x-auto max-sm:-mx-5 max-sm:px-5 sm:grid sm:grid-cols-3 sm:gap-y-8 sm:overflow-visible lg:grid-cols-6"
       >
         {products.map((product, index) => {
           const photo = shelfPhoto(product.slug);
@@ -69,8 +69,13 @@ export function Shelf({ shelf }: { shelf: (typeof shelves)[number] }) {
         })}
       </ul>
 
+      {!shelf.only && <p className="md:hidden">
+        <Link href={`/contact?department=${slug}#enquiry`} className="link inline-flex min-h-11 items-center">
+          Ask for a quote
+        </Link>
+      </p>}
       {system && (
-        <p className="mt-2">
+        <p className="md:mt-2">
           <Link href={`/solutions/${system.slug}`} className="link group inline-flex min-h-11 items-center gap-2">
             We install these too: {system.title}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden />

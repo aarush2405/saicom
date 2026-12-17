@@ -271,7 +271,7 @@ export function EnquiryForm({ productNames }: { productNames: Record<string, str
           {error("message")}
         </div>
       </div>
-      <div className="mt-6 rounded-control bg-mist p-4" aria-hidden>
+      <div className="mt-6 rounded-control bg-mist p-4 max-md:hidden" aria-hidden>
         <p className="text-sm text-ink-2">Your message so far</p>
         <p className="mt-2 whitespace-pre-wrap text-[0.9375rem] leading-relaxed [overflow-wrap:anywhere]">
           {compose(values)}

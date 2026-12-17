@@ -4,10 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Check, X } from "lucide-react";
 import { contact } from "@/content/site";
+import { TOGGLE_WHATSAPP } from "./phone-bar";
+import { WhatsAppGlyph } from "./whatsapp-glyph";
 import { cn } from "@/lib/utils";
 
 /**
- * WhatsApp button on every page. It opens a small panel where a few taps write
+ * WhatsApp button on every page. On phones the bottom bar has the button and
+ * this is the sheet that rises above it. It opens a small panel where a few taps write
  * the message, starting from the page being read. The visitor sends it from
  * their own WhatsApp. Nothing is loaded from or sent to WhatsApp before that.
  */
@@ -51,14 +54,6 @@ function pageContext(pathname: string) {
   return {};
 }
 
-function Glyph({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-    </svg>
-  );
-}
-
 const chip =
   "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-control border border-line-strong px-3 text-[0.9375rem] leading-snug transition-colors hover:border-whatsapp has-checked:border-whatsapp has-checked:bg-whatsapp-mist has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-navy";
 
@@ -94,15 +89,23 @@ function Widget({ pathname }: { pathname: string }) {
   };
 
   useEffect(() => {
+    window.addEventListener(TOGGLE_WHATSAPP, toggle);
+    return () => window.removeEventListener(TOGGLE_WHATSAPP, toggle);
+  });
+
+  useEffect(() => {
     if (!open) return;
     panelRef.current?.focus({ preventScroll: true });
     const outside = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      const target = event.target as Element;
+      if (!rootRef.current?.contains(target) && !target.closest("[data-whatsapp]")) setOpen(false);
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setOpen(false);
       buttonRef.current?.focus();
+      if (document.activeElement !== buttonRef.current)
+        document.querySelector<HTMLElement>("[data-whatsapp]")?.focus();
     };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
@@ -130,11 +133,14 @@ function Widget({ pathname }: { pathname: string }) {
     <div
       ref={rootRef}
       className={cn(
-        "fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 print:hidden lg:bottom-4 lg:right-8",
-        // On a phone it would cover the enquiry form, which has its own link.
-        pathname === "/contact" && "max-lg:hidden",
+        "z-30 print:hidden md:fixed md:bottom-4 md:right-4 lg:right-8",
+        // On a tablet it would cover the enquiry form, which has its own link.
+        pathname === "/contact" && "md:max-lg:hidden",
       )}
     >
+      {open && (
+        <div className="fade-in fixed inset-0 z-30 bg-ink/50 md:hidden" onClick={() => setOpen(false)} aria-hidden />
+      )}
       {open && (
         <div
           ref={panelRef}
@@ -142,7 +148,7 @@ function Widget({ pathname }: { pathname: string }) {
           role="dialog"
           aria-labelledby="whatsapp-title"
           tabIndex={-1}
-          className="wa-panel absolute bottom-full right-0 mb-3 max-h-[calc(100dvh-11rem)] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-panel border border-line-strong bg-paper shadow-[0_12px_32px_rgb(15_23_51/0.18)] outline-none"
+          className="wa-panel z-30 overflow-y-auto overscroll-contain border-line-strong bg-paper shadow-[0_12px_32px_rgb(15_23_51/0.18)] outline-none max-md:fixed max-md:inset-x-0 max-md:bottom-[calc(4rem+env(safe-area-inset-bottom))] max-md:max-h-[calc(100dvh-9rem)] max-md:rounded-t-panel md:absolute md:bottom-full md:right-0 md:mb-3 md:max-h-[calc(100dvh-11rem)] md:w-96 md:rounded-panel md:border"
         >
           <div className="border-b px-5 py-4">
             <h2 id="whatsapp-title" className="text-lg leading-tight">
@@ -222,7 +228,7 @@ function Widget({ pathname }: { pathname: string }) {
               onClick={() => setOpen(false)}
               className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-control bg-whatsapp px-5 font-medium text-white transition-colors hover:bg-whatsapp-hover active:translate-y-px"
             >
-              <Glyph className="size-5" />
+              <WhatsAppGlyph className="size-5" />
               Open WhatsApp
             </a>
           </div>
@@ -236,10 +242,10 @@ function Widget({ pathname }: { pathname: string }) {
         aria-expanded={open}
         aria-controls={open ? "whatsapp-panel" : undefined}
         aria-label={open ? "Close WhatsApp message" : "WhatsApp"}
-        className="wa-button ml-auto flex size-14 items-center justify-center gap-2 rounded-full bg-whatsapp text-white shadow-[0_4px_16px_rgb(15_23_51/0.24)] ring-1 ring-white/30 transition-colors hover:bg-whatsapp-hover lg:h-12 lg:w-auto lg:px-5"
+        className="wa-button ml-auto hidden size-14 items-center justify-center gap-2 rounded-full bg-whatsapp text-white shadow-[0_4px_16px_rgb(15_23_51/0.24)] ring-1 ring-white/30 transition-colors hover:bg-whatsapp-hover md:flex lg:h-12 lg:w-auto lg:px-5"
       >
         <span className="relative grid size-7 place-items-center lg:size-6">
-          <Glyph className="wa-glyph col-start-1 row-start-1 size-full" />
+          <WhatsAppGlyph className="wa-glyph col-start-1 row-start-1 size-full" />
           <X className="wa-close col-start-1 row-start-1 size-full" strokeWidth={1.75} aria-hidden />
         </span>
         <span className="hidden font-medium lg:inline">{open ? "Close" : "WhatsApp"}</span>

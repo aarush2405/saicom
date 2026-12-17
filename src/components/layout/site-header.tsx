@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, Phone, Search, X } from "lucide-react";
 import { contact, navigation, type NavGroup } from "@/content/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
+import { OPEN_MENU } from "./phone-bar";
 import { cn } from "@/lib/utils";
 
 const iconButton =
@@ -47,13 +48,17 @@ export function SiteHeader() {
     menuRef.current?.showModal();
     document.documentElement.style.overflow = "hidden";
   };
+  useEffect(() => {
+    window.addEventListener(OPEN_MENU, showMenu);
+    return () => window.removeEventListener(OPEN_MENU, showMenu);
+  }, []);
   const closeMenu = () => menuRef.current?.close();
   const isCurrent = (group: NavGroup) =>
     pathname === group.href || pathname.startsWith(`${group.href}/`);
 
   return (
     <header className="sticky top-0 z-40 border-b bg-paper">
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-18">
+      <Container className="flex h-14 items-center justify-between gap-4 md:h-16 lg:h-18">
         <Link href="/" aria-label="Saicom Technologies, home" className="rounded-control">
           <Logo />
         </Link>
@@ -141,10 +146,14 @@ export function SiteHeader() {
           <ButtonLink href="/contact" className="hidden lg:inline-flex">
             Contact us
           </ButtonLink>
-          <a href={contact.phoneHref} aria-label={`Call ${contact.phone}`} className={cn(iconButton, "lg:hidden")}>
+          {/* On phones calling and the menu are in the bar at the bottom. */}
+          <Link href="/products#catalogue-search" aria-label="Search the catalogue" className={cn(iconButton, "-mr-3 md:hidden")}>
+            <Search className="size-5" strokeWidth={1.5} aria-hidden />
+          </Link>
+          <a href={contact.phoneHref} aria-label={`Call ${contact.phone}`} className={cn(iconButton, "max-md:hidden lg:hidden")}>
             <Phone className="size-5" strokeWidth={1.5} aria-hidden />
           </a>
-          <button type="button" onClick={showMenu} aria-label="Open menu" aria-haspopup="dialog" className={cn(iconButton, "lg:hidden")}>
+          <button type="button" onClick={showMenu} aria-label="Open menu" aria-haspopup="dialog" className={cn(iconButton, "max-md:hidden lg:hidden")}>
             <Menu className="size-6" strokeWidth={1.5} aria-hidden />
           </button>
         </div>

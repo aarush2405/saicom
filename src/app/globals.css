@@ -57,6 +57,9 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5rem;
+    @media (width < 48rem) {
+      scroll-padding-bottom: 6rem;
+    }
   }
 
   body {
@@ -66,6 +69,7 @@
     font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
     -webkit-tap-highlight-color: rgb(23 35 104 / 0.12);
   }
 
@@ -251,5 +255,71 @@
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.97);
+  }
+}
+
+/**
+ * Phone layouts. Outside the layers on purpose, so they win over the grid
+ * classes the same lists use on wider screens.
+ *   swipe       cards in one row, the next one showing at the edge
+ *   swipe-rows  small tiles in two rows
+ *   strip       controls in one row
+ *   shelf       a row that scrolls at any width
+ */
+.shelf {
+  scrollbar-width: none;
+}
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+@media (width < 48rem) {
+  .swipe,
+  .swipe-rows,
+  .strip {
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .swipe::-webkit-scrollbar,
+  .swipe-rows::-webkit-scrollbar,
+  .strip::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe,
+  .swipe-rows {
+    --edge: 1.25rem;
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x proximity;
+    gap: 0.5rem;
+  }
+  .swipe > *,
+  .swipe-rows > * {
+    scroll-snap-align: start;
+  }
+  .swipe,
+  .strip {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .swipe > * {
+    flex: 0 0 var(--swipe, 80%);
+  }
+  .swipe-rows {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 23%;
+  }
+  .wa-panel {
+    transform-origin: center bottom;
+  }
+}
+@media (40rem <= width < 48rem) {
+  .swipe,
+  .swipe-rows {
+    --edge: 2rem;
   }
 }

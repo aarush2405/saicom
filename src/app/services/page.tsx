@@ -6,7 +6,7 @@ import { LinkList } from "@/components/ui/link-list";
 import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Installation, AMC and rentals, Mumbai",
   description:
     "New installations, call-basis visits and annual maintenance contracts, plus buy-back, exchange and rental schemes for all brands.",
   alternates: { canonical: "/services" },

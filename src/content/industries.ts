@@ -14,6 +14,8 @@
 export type Industry = {
   slug: string;
   title: string;
+  /** The page title in search results, in the words people search with. */
+  searchTitle: string;
   /** The specific pressure this sector feels — used on the homepage index. */
   note: string;
   lede: string;
@@ -29,6 +31,7 @@ export const industries: Industry[] = [
   {
     slug: "healthcare",
     title: "Healthcare",
+    searchTitle: "Security systems for hospitals",
     note: "Patient privacy, restricted wards, 24×7 uptime",
     lede: "Wards, pharmacies and records rooms need control while the rest of the building stays open to visitors.",
     challenges: [
@@ -43,6 +46,7 @@ export const industries: Industry[] = [
   {
     slug: "education",
     title: "Education",
+    searchTitle: "CCTV and security for schools",
     note: "Campus-wide coverage, attendance, safe egress",
     lede: "Large open sites, young occupants, and gates that need a record of who came and went.",
     challenges: [
@@ -57,6 +61,7 @@ export const industries: Industry[] = [
   {
     slug: "manufacturing",
     title: "Manufacturing",
+    searchTitle: "Security systems for factories",
     note: "Perimeter, material gates, shift attendance",
     lede: "Material gates, shift change and long perimeters, with readers that work for dirty or gloved hands.",
     challenges: [
@@ -71,6 +76,7 @@ export const industries: Industry[] = [
   {
     slug: "commercial",
     title: "Commercial",
+    searchTitle: "Security systems for offices",
     note: "Lobby screening, multi-tenant access, AV",
     lede: "A shared lobby, several tenants with different access rights, and meeting rooms that have to work.",
     challenges: [
@@ -85,6 +91,7 @@ export const industries: Industry[] = [
   {
     slug: "residential",
     title: "Residential",
+    searchTitle: "Security for housing societies",
     note: "Intercom, visitor management, society gates",
     lede: "Gates, intercoms and visitor records that a rotating guard can run and a committee can afford.",
     challenges: [
@@ -99,6 +106,7 @@ export const industries: Industry[] = [
   {
     slug: "retail",
     title: "Retail",
+    searchTitle: "CCTV and security for shops",
     note: "Shrinkage, footfall analytics, cash handling",
     lede: "Coverage for the till, the stockroom and the door, plus cash counting at close.",
     challenges: [
@@ -113,6 +121,7 @@ export const industries: Industry[] = [
   {
     slug: "government",
     title: "Government",
+    searchTitle: "Security for government offices",
     note: "Compliance, baggage screening, audit trails",
     lede: "Screening, access and visitor records that can be produced when someone asks for them.",
     challenges: [
@@ -127,6 +136,7 @@ export const industries: Industry[] = [
   {
     slug: "hospitality",
     title: "Hospitality",
+    searchTitle: "Security systems for hotels",
     note: "Guest experience without visible security",
     lede: "Room locks, back-of-house access and fire systems that stay out of the guest's way.",
     challenges: [
@@ -141,6 +151,7 @@ export const industries: Industry[] = [
   {
     slug: "data-centers",
     title: "Data centres",
+    searchTitle: "Security for data centres",
     note: "Layered access, rack-level audit, fire suppression",
     lede: "Separate control for perimeter, hall and rack, and fire suppression that does not harm equipment.",
     challenges: [

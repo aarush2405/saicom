@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageDescription } from "@/lib/page-title";
 import { getProductsByCategories } from "@/content/catalogue";
 import { getIndustry, industries } from "@/content/industries";
 import { buildingFor } from "@/content/sectors";
@@ -24,8 +25,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const industry = getIndustry((await params).slug);
   if (!industry) return {};
   return {
-    title: industry.title,
-    description: industry.lede,
+    title: industry.searchTitle,
+    description: pageDescription(industry.lede, "Installed and maintained by Saicom Technologies, Mumbai."),
     alternates: { canonical: `/industries/${industry.slug}` },
   };
 }
