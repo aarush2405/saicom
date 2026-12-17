@@ -231,7 +231,7 @@ export function HeroStage({
           {pause}
         </div>
 
-        <Container className="hidden items-center gap-3 pt-4 lg:flex">
+        <Container className="hidden items-center gap-3 pt-4 lg:flex xl:[@media(max-height:50rem)]:pr-48">
           {pause}
           <div role="group" aria-label="Choose a system to show on the model" onKeyDown={onChapterKey} className="grid flex-1 grid-cols-8 gap-1">
             {planLayers.map((option, index) => (
@@ -255,7 +255,7 @@ export function HeroStage({
           </div>
         </Container>
 
-        <Container className="flex flex-col gap-x-8 pb-5 pt-3 lg:min-h-18 lg:flex-row lg:items-center lg:justify-between">
+        <Container className="flex flex-col gap-x-8 pb-5 pt-3 lg:min-h-18 lg:flex-row lg:items-center lg:justify-between lg:pr-48">
           <p aria-live={auto ? "off" : "polite"} className="min-h-24 text-[0.9375rem] leading-normal text-white/80 sm:min-h-12 lg:min-h-0">
             <span className="font-medium text-white">{counts}.</span> {layer.note}
           </p>

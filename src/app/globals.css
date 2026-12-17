@@ -22,6 +22,11 @@
   --color-red: #c8141e;
   --color-gold: #f2c55c;
 
+  /* WhatsApp's green, darkened until white text on it is readable. */
+  --color-whatsapp: #0e7a48;
+  --color-whatsapp-hover: #0b643b;
+  --color-whatsapp-mist: #e2f3e8;
+
   --color-line: rgb(15 23 51 / 0.12);
   --color-line-strong: rgb(15 23 51 / 0.28);
   --color-line-invert: rgb(255 255 255 / 0.16);
@@ -214,5 +219,37 @@
 @keyframes cable-y {
   from {
     transform: scaleY(0);
+  }
+}
+
+@layer components {
+  /* WhatsApp: the symbol nods when pointed at and turns into a cross when open. */
+  .wa-panel {
+    transform-origin: right bottom;
+    animation: wa-open 220ms var(--ease-out);
+  }
+  .wa-glyph,
+  .wa-close {
+    transition: transform 220ms var(--ease-out), opacity 150ms;
+  }
+  .wa-close,
+  .wa-button[aria-expanded="true"] .wa-glyph {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  .wa-button[aria-expanded="true"] .wa-close {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: hover) {
+    .wa-button[aria-expanded="false"]:hover .wa-glyph {
+      transform: rotate(-12deg) scale(1.08);
+    }
+  }
+}
+@keyframes wa-open {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
   }
 }

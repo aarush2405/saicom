@@ -8,7 +8,8 @@ import { Container } from "@/components/ui/container";
 export function SiteFooter() {
   return (
     <footer className="on-navy bg-navy-deep text-white">
-      <Container className="py-12 lg:py-16">
+      {/* Room below the last line for the WhatsApp button. */}
+      <Container className="pb-24 pt-12 lg:pt-16">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
             <h2 className="text-section leading-tight tracking-[-0.015em]">Tell us about your building</h2>

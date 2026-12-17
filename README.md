@@ -70,6 +70,8 @@ Something causes every movement. No idle floating and no fade on scroll.
   supplied artwork into `public/brand/crest-parts.webp`. They assemble on load,
   tilt with the pointer and turn over on hover, tap or keyboard focus.
 - **System pages.** Trying a device sends its signal along the real cable route.
+- **WhatsApp button** (`components/layout/whatsapp-button.tsx`). A panel writes the
+  message from a few choices, starting from the page being read.
 - Also the survey sheet, recording calculator, shop display
   and crest on the About page.
 

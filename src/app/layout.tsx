@@ -4,6 +4,7 @@ import { contact, site } from "@/content/site";
 import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import "./globals.css";
 
 /** Self-hosted by Next.js at build time, so no request goes to Google Fonts. */
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <WhatsAppButton />
         <JsonLd data={organisation} />
       </body>
     </html>
