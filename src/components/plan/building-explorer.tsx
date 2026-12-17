@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Pause, Play, RotateCcw, RotateCw } from "lucide-react";
 import { report, SYSTEM_COLOR, TRY, type Building } from "@/content/sectors";
+import { enquiryHref } from "@/lib/enquiry";
 import { cn } from "@/lib/utils";
+import { ButtonLink } from "@/components/ui/button";
 import { BuildingDrawing } from "./building-drawing";
 import { DEVICE_ICON } from "./device-icon";
 import type { SectorModel } from "./sector-model";
@@ -295,11 +297,30 @@ export function BuildingExplorer({ entries }: { entries: Entry[] }) {
               <span className="text-white/75">{building.name}, not a client site</span>
             </p>
           </div>
+          <div className="mt-4 flex flex-col gap-x-6 gap-y-3 border-t border-line-invert pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-white/85">
+              {picked.length ? list(picked.map((i) => building.systems[i].short)) : "Every system shown"}, for a building like this
+            </p>
+            <ButtonLink
+              variant="invert"
+              prefetch={false}
+              href={enquiryHref({
+                building: building.slug,
+                systems: building.systems.filter((_, i) => shown[i]).map(({ slug }) => slug).join(","),
+              })}
+              className="shrink-0"
+            >
+              Request a survey
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </div>
   );
 }
+
+const list = (items: string[]) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (

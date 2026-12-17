@@ -5,102 +5,91 @@ import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
 import { contact } from "@/content/site";
 import { departments } from "@/content/departments";
+import { industries } from "@/content/industries";
+import { brands } from "@/content/partners";
 import { services } from "@/content/services";
 import { solutions } from "@/content/solutions";
 import { buttonStyles } from "@/components/ui/button";
+import { formatTerabytes, inRange, RECORDING, terabytes } from "@/lib/enquiry";
+import { compose, EMPTY, INTERESTS, LIMITS, validate, type Errors, type Field } from "@/lib/enquiry-message";
 import { cn } from "@/lib/utils";
 
 /**
- * Enquiry form. There is no server endpoint: a valid form becomes a message the
- * visitor sends from their own WhatsApp or email, so nothing is stored here.
- *
- * If an endpoint is added later it must repeat every check below on the server
- * and add rate limiting. Checks in the browser protect nobody.
+ * Enquiry form. It posts to /api/enquiry, which repeats every check and emails
+ * Saicom. If that fails, the visitor can send the same message from their own
+ * WhatsApp or email.
  */
 
-const LIMITS = { name: 80, phone: 20, email: 120, location: 120, message: 1000 } as const;
-type Field = keyof typeof LIMITS | "interest";
-type Values = Record<Field, string>;
-type Errors = Partial<Record<Field, string>>;
-
-const EMPTY: Values = { name: "", phone: "", email: "", interest: "", location: "", message: "" };
-
-/** Links may only choose from these. Any other value in the address is ignored. */
-const INTERESTS = new Map<string, string>(
-  [...solutions, ...services].map((item) => [item.slug, item.title]),
-);
 const DEPARTMENTS = new Map(departments.map(({ slug, title }) => [slug, title]));
+const BRANDS = new Map(brands.map(({ slug, name }) => [slug, name]));
+const BUILDINGS = new Map(industries.map(({ slug, title }) => [slug, title]));
 const INTENTS = new Map([
   ["survey", "I would like to arrange a survey."],
   ["references", "Have you worked on a building like ours? "],
 ]);
 
-/** Single line, no control or direction-changing characters, within the limit. */
-const clean = (value: string, limit: number) =>
-  value.replace(/[\p{Cc}\p{Cf}\s]+/gu, " ").trim().slice(0, limit);
+/** The start of a message, from what was chosen on the page before. */
+function opening(params: URLSearchParams, productNames: Record<string, string>) {
+  const get = (key: string) => params.get(key) ?? "";
+  const product = get("product");
+  const subject = Object.prototype.hasOwnProperty.call(productNames, product)
+    ? productNames[product]
+    : (DEPARTMENTS.get(get("department")) ?? (BRANDS.has(get("brand")) ? `${BRANDS.get(get("brand"))} products` : undefined));
+  if (subject) return { text: `Please quote for: ${subject}. ` };
 
-function validate(values: Values) {
-  const errors: Errors = {};
-  if (clean(values.name, LIMITS.name).length < 2) errors.name = "Enter your name";
-  const digits = values.phone.replace(/\D/g, "").length;
-  if (!/^[0-9+\-\s()]+$/.test(values.phone.trim()) || digits < 8 || digits > 15)
-    errors.phone = "Enter a phone number, like 98765 43210";
-  if (values.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
-    errors.email = "Check the email address, or leave it empty";
-  if (clean(values.message, LIMITS.message).length < 10)
-    errors.message = "Write a sentence about what you need";
-  return errors;
-}
+  const cameras = inRange(params.get("cameras"), RECORDING.cameras);
+  const days = inRange(params.get("days"), RECORDING.days);
+  const hours = inRange(params.get("hours"), RECORDING.hours);
+  if (cameras && days && hours) {
+    const size = formatTerabytes(terabytes(cameras, days, hours));
+    return {
+      text: `Please quote for recording ${cameras} ${cameras === 1 ? "camera" : "cameras"}, ${hours} ${hours === 1 ? "hour" : "hours"} a day, kept for ${days} days (about ${size}). `,
+      interest: "cctv",
+    };
+  }
 
-function compose(values: Values) {
-  const line = (label: string, field: keyof typeof LIMITS) => {
-    const value = clean(values[field], LIMITS[field]);
-    return value && `${label}: ${value}`;
-  };
-  const interest = INTERESTS.get(values.interest);
-  return [
-    "Enquiry from the website",
-    line("Name", "name"),
-    line("Phone", "phone"),
-    line("Email", "email"),
-    interest && `About: ${interest}`,
-    line("Location", "location"),
-    line("Message", "message"),
-  ]
-    .filter(Boolean)
-    .join("\n");
+  const building = BUILDINGS.get(get("building"));
+  if (building) {
+    const systems = [...new Set(get("systems").split(","))].filter((slug) => solutions.some((s) => s.slug === slug));
+    const names = systems.map((slug) => INTERESTS.get(slug));
+    return {
+      text: `I would like to arrange a survey. Type of building: ${building}.${names.length ? ` Systems: ${names.join(", ")}.` : ""} `,
+      interest: systems.length === 1 ? systems[0] : undefined,
+      survey: true,
+    };
+  }
+  return { text: INTENTS.get(get("intent")), survey: get("intent") === "survey" };
 }
 
 export function EnquiryForm({ productNames }: { productNames: Record<string, string> }) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string | null>(null);
+  const [status, setStatus] = useState<"writing" | "sending" | "sent">("writing");
+  const [survey, setSurvey] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const readyRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const interest = params.get("interest") ?? "";
-    const product = params.get("product") ?? "";
-    const department = params.get("department") ?? "";
-    const text = Object.prototype.hasOwnProperty.call(productNames, product)
-      ? `Please quote for: ${productNames[product]}. `
-      : DEPARTMENTS.has(department)
-        ? `Please quote for: ${DEPARTMENTS.get(department)}. `
-        : INTENTS.get(params.get("intent") ?? "");
+    const start = opening(params, productNames);
+    setSurvey(Boolean(start.survey));
     setValues((current) => ({
       ...current,
-      interest: INTERESTS.has(interest) ? interest : current.interest,
-      message: current.message || text || "",
+      interest: INTERESTS.has(interest) ? interest : (start.interest ?? current.interest),
+      message: current.message || start.text || "",
     }));
   }, [productNames]);
 
   useEffect(() => {
-    if (message) readyRef.current?.focus();
-  }, [message]);
+    if (message || status === "sent") readyRef.current?.focus();
+  }, [message, status]);
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === "sending") return;
+    const extra = new FormData(event.currentTarget).get("extra");
     const found = validate(values);
     setErrors(found);
     const first = Object.keys(found)[0];
@@ -108,7 +97,18 @@ export function EnquiryForm({ productNames }: { productNames: Record<string, str
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    setMessage(compose(values));
+    setStatus("sending");
+    const sent = await fetch("/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...values, extra }),
+      signal: AbortSignal.timeout(30_000),
+    }).then(
+      (response) => response.ok,
+      () => false,
+    );
+    setStatus(sent ? "sent" : "writing");
+    if (!sent) setMessage(compose(values));
   };
 
   /** Shared by every control, so labels, limits and errors stay wired up. */
@@ -140,14 +140,45 @@ export function EnquiryForm({ productNames }: { productNames: Record<string, str
       </p>
     );
 
+  if (status === "sent") {
+    return (
+      <div className="rounded-card border p-5 sm:p-8">
+        <h2 ref={readyRef} tabIndex={-1} className="text-section leading-tight outline-none">
+          Enquiry sent
+        </h2>
+        <p className="mt-2 text-ink-2">
+          Thank you. We will reply on {values.phone.trim()}
+          {values.email.trim() && ` or ${values.email.trim()}`}. If it is urgent, call{" "}
+          <a href={contact.phoneHref} className="link">
+            {contact.phone}
+          </a>
+          .
+        </p>
+        <p className="mt-5 whitespace-pre-wrap rounded-control bg-mist p-4 [overflow-wrap:anywhere]">
+          {compose(values)}
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setValues({ ...values, interest: "", message: "" });
+            setStatus("writing");
+          }}
+          className="link mt-3 min-h-12"
+        >
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
+
   if (message) {
     return (
       <div className="rounded-card border p-5 sm:p-8">
         <h2 ref={readyRef} tabIndex={-1} className="text-section leading-tight outline-none">
-          Now send it
+          Please send it yourself
         </h2>
         <p className="mt-2 text-ink-2">
-          Your message is written but not sent yet. Choose an app, then press send there.
+          We could not confirm that your enquiry was sent from this page. Your message is ready below. Choose an app, then press send there.
         </p>
         <p className="mt-5 whitespace-pre-wrap rounded-control bg-mist p-4 [overflow-wrap:anywhere]">
           {message}
@@ -179,12 +210,16 @@ export function EnquiryForm({ productNames }: { productNames: Record<string, str
 
   return (
     <form ref={formRef} onSubmit={submit} noValidate className="rounded-card border p-5 sm:p-8">
-      <h2 className="text-section leading-tight tracking-[-0.015em]">Write to us</h2>
+      <h2 className="text-section leading-tight tracking-[-0.015em]">{survey ? "Request a survey" : "Write to us"}</h2>
       <noscript>
         <p className="mt-3 text-red">
           This form needs JavaScript. Please call {contact.phone} or email {contact.email}.
         </p>
       </noscript>
+      {/* Left empty by people. The server refuses an enquiry that fills it. */}
+      <div className="hidden" aria-hidden>
+        <input type="text" name="extra" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
           {label("name", "Name")}
@@ -242,11 +277,15 @@ export function EnquiryForm({ productNames }: { productNames: Record<string, str
           {compose(values)}
         </p>
       </div>
-      <button type="submit" className={cn(buttonStyles(), "mt-6 w-full sm:w-auto")}>
-        Prepare message
+      <button
+        type="submit"
+        aria-disabled={status === "sending"}
+        className={cn(buttonStyles(), "mt-6 w-full sm:w-auto aria-disabled:opacity-60")}
+      >
+        {status === "sending" ? "Sending" : "Send enquiry"}
       </button>
       <p className="mt-4 text-[0.9375rem] text-ink-2">
-        You send it yourself in the next step. This website does not keep a copy. See our{" "}
+        Your details go to our email inbox. We use them to answer you. See our{" "}
         <Link href="/privacy" className="link">
           privacy policy
         </Link>

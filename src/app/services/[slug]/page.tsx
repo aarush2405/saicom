@@ -35,7 +35,7 @@ export default async function ServicePage({ params }: Params) {
   return (
     <>
       <PageHero title={service.title} lede={service.lede} trail={[{ label: "Services", href: "/services" }]}>
-        <ButtonLink variant="invert" href={`/contact?interest=${service.slug}`}>Ask for a quote</ButtonLink>
+        <ButtonLink variant="invert" href={`/contact?interest=${service.slug}#enquiry`}>Ask for a quote</ButtonLink>
       </PageHero>
 
       <Section>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { MessageCircle, Wrench } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import {
   categoryLabel,
   getProduct,
@@ -11,6 +11,7 @@ import {
   type ProductGroup,
 } from "@/content/catalogue";
 import { contact, site } from "@/content/site";
+import { getService } from "@/content/services";
 import { solutions } from "@/content/solutions";
 import { PageHero } from "@/components/layout/page-hero";
 import { ProductGrid } from "@/components/products/product-card";
@@ -102,8 +103,29 @@ function GroupView({ group }: { group: ProductGroup }) {
   );
 }
 
+const ASK_PRODUCT = [
+  "Where it will be used, and how many you need",
+  "Any make and model already installed that it has to work with",
+  "Whether you want supply only, or installation as well",
+  "When you need it",
+];
+const ASK_SERVICE: Record<string, string[]> = {
+  amc: [
+    "Which systems you have, and roughly how many devices",
+    "Makes and models, if you know them",
+    "How old the equipment is, and whether it is under warranty",
+    "What has gone wrong with it recently",
+  ],
+  rentals: [
+    "What you need, and how many",
+    "Where it will be used",
+    "When you need it, and for how long",
+  ],
+};
+
 function ProductView({ product }: { product: Product }) {
   const label = categoryLabel(product);
+  const service = product.group === "Services" ? getService(product.slug === "systems-on-rent" ? "rentals" : "amc") : undefined;
   const group = productGroups.find((g) => g.title === product.group);
   const solution = solutions.find((s) => s.catalogueCategories.includes(product.category));
   const related = products.filter((p) => p !== product && p.category === product.category).slice(0, 4);
@@ -116,8 +138,8 @@ function ProductView({ product }: { product: Product }) {
         lede={label}
         trail={[...trail, ...(group ? [{ label: group.shortTitle, href: `/products/${group.slug}` }] : [])]}
         aside={
-          <div className="overflow-hidden rounded-card border bg-paper">
-            {product.image ? (
+          product.image && (
+            <div className="overflow-hidden rounded-card border bg-paper">
               <Image
                 src={product.image}
                 alt={product.name}
@@ -126,16 +148,12 @@ function ProductView({ product }: { product: Product }) {
                 priority
                 className="aspect-3/2 w-full object-contain p-6"
               />
-            ) : (
-              <div className="flex aspect-3/2 items-center justify-center text-ink-3">
-                <Wrench className="size-12" strokeWidth={1} aria-hidden />
-              </div>
-            )}
-          </div>
+            </div>
+          )
         }
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <ButtonLink variant="invert" href={`/contact?product=${product.slug}`}>Ask for a quote</ButtonLink>
+          <ButtonLink variant="invert" href={`/contact?product=${product.slug}#enquiry`}>Ask for a quote</ButtonLink>
           <ButtonLink href={whatsapp} variant="outline-invert">
             <MessageCircle className="size-5" strokeWidth={1.5} aria-hidden />
             Ask on WhatsApp
@@ -148,16 +166,29 @@ function ProductView({ product }: { product: Product }) {
           <div className="lg:col-span-7">
             <h2 className="text-section leading-tight tracking-[-0.015em]">What to tell us</h2>
             <p className="mt-3 text-ink-2">
-              Models vary, so ask for the specification with your quote. These answers let us suggest the
-              right one.
+              {service
+                ? "We quote for each site. These answers get you a quote sooner."
+                : "Models vary, so ask for the specification with your quote. These answers let us suggest the right one."}
             </p>
             <ul className="mt-5 list-disc space-y-2 pl-5 text-ink-2 marker:text-ink-3">
-              <li>Where it will be used, and how many you need</li>
-              <li>Any make and model already installed that it has to work with</li>
-              <li>Whether you want supply only, or installation as well</li>
-              <li>When you need it</li>
+              {(service ? ASK_SERVICE[service.slug] : ASK_PRODUCT).map((line) => (
+                <li key={line}>{line}</li>
+              ))}
             </ul>
           </div>
+          {service && (
+            <div className="lg:col-span-5">
+              <h2 className="text-xl leading-tight">What is included</h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-2 marker:text-ink-3">
+                {service.inclusions.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="mt-6">
+                <LinkList items={[{ href: `/services/${service.slug}`, title: service.title, note: "How it works, and common questions" }]} />
+              </div>
+            </div>
+          )}
           {solution && (
             <div className="lg:col-span-5">
               <h2 className="text-xl leading-tight">Part of</h2>

@@ -25,7 +25,7 @@ export function LegalPage({
   return (
     <>
       <PageHero title={title} lede={lede}>
-        <p className="text-ink-2">
+        <p className="text-white/75">
           Last updated <time dateTime={updated}>{formatted}</time>
         </p>
       </PageHero>

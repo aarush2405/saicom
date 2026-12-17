@@ -45,7 +45,7 @@ export default async function IndustryPage({ params }: Params) {
         lede={industry.lede}
         trail={[{ label: "Industries", href: "/industries" }]}
       >
-        <ButtonLink variant="invert" href="/contact?intent=survey">Request a survey</ButtonLink>
+        <ButtonLink variant="invert" href={`/contact?building=${industry.slug}#enquiry`}>Request a survey</ButtonLink>
       </PageHero>
 
       {building && (

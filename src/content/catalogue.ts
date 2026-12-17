@@ -24,13 +24,21 @@ export type Product = {
   /** Filter Group column — the top-level catalogue group. */
   group: string;
   catalogue: string;
-  /** Path under /public. Null for the three service items with no photo. */
+  /** Path under /public. Null where there is no correct photo. */
   image: string | null;
   width?: number;
   height?: number;
 };
 
-export const products = generated.products as Product[];
+/**
+ * The photo supplied for these shows something else, so they have none.
+ * TODO(client): the Wi-Fi router photo is a dash cam. Supply the right one.
+ */
+const WRONG_PHOTO = new Set(["wi-fi-routers"]);
+
+export const products = (generated.products as Product[]).map((product) =>
+  WRONG_PHOTO.has(product.slug) ? { ...product, image: null } : product,
+);
 
 export const productCount = products.length;
 
@@ -134,12 +142,16 @@ export const getProduct = (slug: string) => bySlug.get(slug);
  * stale reference shows fewer products rather than invented ones.
  */
 export function getProductsByCategories(titles: string[], limit?: number) {
-  const wanted = new Set(titles.map((t) => t.toLowerCase()));
-  const matched = products.filter(
-    (product) =>
-      wanted.has(product.category.toLowerCase()) ||
-      wanted.has(categoryLabel(product).toLowerCase()),
+  const groups = titles.map((title) =>
+    products.filter((product) =>
+      [product.category, categoryLabel(product)].some((name) => name.toLowerCase() === title.toLowerCase()),
+    ),
   );
+  /* One from each category in turn, so a short list shows all of them. */
+  const longest = Math.max(0, ...groups.map((group) => group.length));
+  const matched = [
+    ...new Set(Array.from({ length: longest }, (_, i) => groups.flatMap((group) => group[i] ?? [])).flat()),
+  ];
   return typeof limit === "number" ? matched.slice(0, limit) : matched;
 }
 
@@ -171,7 +183,7 @@ const cuts = shelf.cuts as unknown as Record<string, Size>;
 
 /** Photo trimmed to the product itself, so that it stands on the shelf. */
 export const shelfPhoto = (slug: string) =>
-  sizes[slug] && { src: `/shelf/${slug}.webp`, width: sizes[slug][0], height: sizes[slug][1] };
+  !WRONG_PHOTO.has(slug) && sizes[slug] && { src: `/shelf/${slug}.webp`, width: sizes[slug][0], height: sizes[slug][1] };
 /** Photo with the background removed, for the display at the top. */
 export const cutOut = (slug: string) =>
   cuts[slug] && { src: `/shelf/cut/${slug}.webp`, width: cuts[slug][0], height: cuts[slug][1] };

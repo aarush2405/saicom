@@ -2,12 +2,12 @@
  * Privacy policy and terms of use.
  *
  * These are drafted to describe what this website actually does — a static site
- * with an enquiry form that hands off to WhatsApp or email, a Google Maps embed,
+ * with an enquiry form that is emailed to the Saicom inbox, a Google Maps embed,
  * and no analytics or advertising trackers at time of writing.
  *
  * TODO(client): have both reviewed by your legal adviser before launch, and
- * revisit the moment you add analytics (PRD §25), a CRM integration, or a
- * server-side form endpoint — each of those changes what you must disclose.
+ * revisit the moment you add analytics (PRD §25), a CRM integration, or
+ * store enquiries — each of those changes what you must disclose.
  */
 
 export type LegalSection = { heading: string; body: string[] };
@@ -27,7 +27,7 @@ export const privacy: LegalSection[] = [
     heading: "What this website collects",
     body: [
       "This website does not require you to create an account and does not ask for payment details.",
-      "If you complete the enquiry form, the details you type — your name, organisation, phone number, email address, area of interest, site location and message — are assembled in your own browser and then handed to WhatsApp or to your email application for you to send. They are not stored on this website and are not transmitted to a third-party form service.",
+      "If you complete the enquiry form, the details you type — your name, phone number, email address, area of interest, site location and message — are sent by this website to our email inbox. The website itself does not keep a copy. If sending fails, you can send the same message yourself from WhatsApp or your email application.",
       "If you contact us by telephone, WhatsApp or email, we receive whatever you choose to tell us through that channel.",
     ],
   },
@@ -57,7 +57,8 @@ export const privacy: LegalSection[] = [
   {
     heading: "Third parties",
     body: [
-      "This website is hosted by a third-party hosting provider, which processes standard server request information in order to serve pages to you.",
+      "This website is hosted by a third-party hosting provider, which processes standard server request information in order to serve pages to you and to pass on your enquiry. To limit misuse, the enquiry form holds your IP address in memory for about an hour.",
+      "Our email is provided by Google, which processes the enquiries we receive on our behalf.",
       "Choosing to send an enquiry via WhatsApp passes your message to WhatsApp under its own terms. Choosing to send it by email passes it to your email provider under theirs.",
     ],
   },

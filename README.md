@@ -10,8 +10,8 @@ npm run lint
 
 Next.js 15 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4,
 lucide-react and three.js (homepage model only, loaded after the page). Every
-page is prerendered. Other motion is CSS. There is no database and no server
-endpoint.
+page is prerendered. Other motion is CSS. There is no database. The one server
+endpoint, `/api/enquiry`, emails enquiries, so the host must run Node.js.
 
 ## Where things are
 
@@ -82,11 +82,24 @@ Something causes every movement. No idle floating and no fade on scroll.
   A nonce would force every page to render on request.
 - HSTS lasts one day on purpose. Raise `max-age` once certificate renewal is
   automatic; a long value would lock visitors out if the certificate lapsed.
-- The enquiry form sends nothing to this site. It writes a message that the
-  visitor sends from WhatsApp or email. Values in links are checked against fixed
-  lists. A future endpoint must validate on the server and limit the rate.
+- `/api/enquiry` accepts posts from this site only, repeats every check, caps the
+  size, and allows 5 enquiries an hour per visitor and 60 in total. The counts
+  are held in memory per server instance. Nothing is stored or logged. Values in
+  links are checked against fixed lists.
 - Google Maps loads only when the visitor asks for it.
 - Run `npm audit` before each release.
+
+## Enquiry email
+
+Enquiries go to `contact.email` in `site.ts`, through Saicom's Google mailbox.
+
+1. Sign in to the Google account for that mailbox, with 2-Step Verification on.
+2. Create an app password at https://myaccount.google.com/apppasswords
+3. Enter the values from `.env.example` in the host's settings, or in
+   `.env.local` on this computer. Restart the site.
+4. Send a test enquiry and check that it arrives.
+
+Until then the form offers WhatsApp and email instead.
 
 ## Facts
 

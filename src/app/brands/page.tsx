@@ -18,7 +18,7 @@ export default function BrandsPage() {
         title="Brands"
         lede="If your building already runs on one of these, tell us. Matching what you have often costs less than replacing it."
       >
-        <ButtonLink variant="invert" href="/contact">Ask about a brand</ButtonLink>
+        <ButtonLink variant="invert" href="/contact#enquiry">Ask about a brand</ButtonLink>
       </PageHero>
       <Section>
         <LogoGrid items={brands} small />

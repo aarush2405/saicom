@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ImageOff } from "lucide-react";
 import { shelfPhoto, type shelves } from "@/content/catalogue";
 import { getSolution } from "@/content/solutions";
 import { buttonStyles, ButtonLink } from "@/components/ui/button";
@@ -38,7 +38,7 @@ export function Shelf({ shelf }: { shelf: (typeof shelves)[number] }) {
               {open ? "Show fewer" : `See all ${products.length}`}
             </button>
           )}
-          <ButtonLink variant="outline" href={`/contact?department=${slug}`}>Ask for a price</ButtonLink>
+          <ButtonLink variant="outline" href={`/contact?department=${slug}#enquiry`}>Ask for a quote</ButtonLink>
         </div>
       </div>
 
@@ -58,6 +58,7 @@ export function Shelf({ shelf }: { shelf: (typeof shelves)[number] }) {
                   {photo && (
                     <Image src={photo.src} alt="" width={photo.width} height={photo.height} className="max-h-[86%] w-auto max-w-[88%] object-contain object-bottom" />
                   )}
+                  {!photo && <ImageOff className="mb-12 size-8 text-ink-3" strokeWidth={1.25} aria-hidden />}
                 </span>
                 <span className="block min-h-16 py-3 pr-4 text-[0.9375rem] font-medium leading-snug group-hover:text-navy group-hover:underline group-hover:underline-offset-4">
                   {product.name}

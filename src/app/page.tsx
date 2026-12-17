@@ -32,7 +32,7 @@ export default function HomePage() {
         lede="Saicom Technologies supplies, installs and maintains security, fire and telecom systems. Our office is in Mulund East, Mumbai."
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/contact?intent=survey" variant="invert">
+          <ButtonLink href="/contact?intent=survey#enquiry" variant="invert">
             Request a survey
           </ButtonLink>
           <ButtonLink href={contact.phoneHref} variant="outline-invert" className="tabular-nums">
@@ -79,6 +79,19 @@ export default function HomePage() {
       </Section>
 
       <Section
+        title="What changes with the type of building"
+        lede="Choose a building. Show every system in it, or only the ones you are asking about."
+      >
+        <BuildingExplorer
+          entries={industries.flatMap(({ slug, title }) => {
+            const building = buildingFor(slug);
+            return building ? [{ title, building }] : [];
+          })}
+        />
+      </Section>
+
+      <Section
+        tone="mist"
         title="How long do you need to keep the recording?"
         lede="Move the sliders to see what the cameras would fill."
       >
@@ -86,7 +99,6 @@ export default function HomePage() {
       </Section>
 
       <Section
-        tone="mist"
         title="New systems, and the ones you already have"
         lede="We take on new installations, call-basis visits and annual maintenance contracts, and offer buy-back, exchange and rental schemes for all brands."
       >
@@ -104,6 +116,7 @@ export default function HomePage() {
       </Section>
 
       <Section
+        tone="mist"
         title={`${productCount} products in the catalogue`}
         lede={`Across ${productGroups.length} groups, from a single dome camera to baggage scanners.`}
         action={
@@ -116,7 +129,6 @@ export default function HomePage() {
       </Section>
 
       <Section
-        tone="mist"
         title="Organisations we have worked for"
         action={
           <Link href="/projects" className="link inline-flex min-h-11 items-center">
@@ -127,18 +139,6 @@ export default function HomePage() {
         <LogoGrid items={clients} />
         <h3 className="mb-4 mt-14 text-xl leading-tight">Brands we supply</h3>
         <LogoGrid items={brands} small />
-      </Section>
-
-      <Section
-        title="What changes with the type of building"
-        lede="Choose a building. Show every system in it, or only the ones you are asking about."
-      >
-        <BuildingExplorer
-          entries={industries.flatMap(({ slug, title }) => {
-            const building = buildingFor(slug);
-            return building ? [{ title, building }] : [];
-          })}
-        />
       </Section>
 
       <Section tone="mist">

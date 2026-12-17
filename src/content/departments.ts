@@ -95,7 +95,6 @@ export const departments: Department[] = [
     categories: ["IT Product & Solution", "Printer Copier Scanner", "Paper Shredders", "Currency (Note) Counting Machine"],
     system: "networking",
     first: ["robust-a3-device-copier", "desktop-computer-and-laptop", "server-rack", "network-switches", "currency-counting-machine-with-fake-note-detector", "automatic-paper-shredder-strip-cross-and-micro-cut"],
-    /* The workbook photo for Wi-Fi routers is a dash cam. */
     last: ["wi-fi-routers"],
   },
   {

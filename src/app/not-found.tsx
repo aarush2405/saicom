@@ -14,7 +14,7 @@ export default function NotFound() {
         title="Page not found"
         lede="The link may be from our previous website. Search the catalogue, or pick a section below."
       >
-        <ButtonLink href="/products">Search the catalogue</ButtonLink>
+        <ButtonLink href="/products" variant="invert">Search the catalogue</ButtonLink>
       </PageHero>
       <Section>
         <LinkList

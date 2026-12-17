@@ -51,7 +51,7 @@ export default async function SolutionPage({ params }: Params) {
         lead={<PlanSymbol number={number} icon={solution.icon} tone="gold" />}
         aside={<SystemTrial index={number - 1} title={solution.title} />}
       >
-        <ButtonLink variant="invert" href={`/contact?interest=${solution.slug}`}>Ask about this</ButtonLink>
+        <ButtonLink variant="invert" href={`/contact?interest=${solution.slug}#enquiry`}>Ask about this</ButtonLink>
       </PageHero>
 
       <Section>

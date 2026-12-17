@@ -20,7 +20,7 @@ export default function ContactPage() {
     <>
       <PageHero
         title="Contact"
-        lede="Call, message or write to us, or fill in the form and send it from your own WhatsApp or email."
+        lede="Call, message or write to us, or fill in the form."
       />
       <Section>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -69,7 +69,8 @@ export default function ContactPage() {
             </dl>
             <OfficeMap />
           </div>
-          <div className="lg:col-span-7">
+          {/* Links that fill in the form open here. Wide screens show it without scrolling. */}
+          <div id="enquiry" className="scroll-mt-4 lg:col-span-7 lg:scroll-mt-[60rem]">
             <EnquiryForm productNames={productNames} />
           </div>
         </div>

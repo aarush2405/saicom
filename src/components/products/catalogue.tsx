@@ -1,29 +1,41 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { MessageCircle, Phone, Search } from "lucide-react";
 import { productGroups, products, servicePlans, shelves } from "@/content/catalogue";
+import { contact } from "@/content/site";
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { LinkList } from "@/components/ui/link-list";
+import { searchCatalogue, type SearchResult } from "@/lib/search";
 import { cn } from "@/lib/utils";
 import { PageHero } from "@/components/layout/page-hero";
 import { ProductGrid } from "./product-card";
 import { Shelf } from "./shelf";
 import { ShopDisplay } from "./shop-display";
 
+const MAX_QUERY = 60;
+
 /** The whole products page: display and search, then a shelf per department. */
 export function Catalogue() {
   const [query, setQuery] = useState("");
   const [current, setCurrent] = useState("");
   const barRef = useRef<HTMLUListElement>(null);
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const searching = words.length > 0;
-  const results = searching
-    ? products.filter((p) => {
-        const text = `${p.name} ${p.category} ${p.group}`.toLowerCase();
-        return words.every((word) => text.includes(word));
-      })
-    : [];
+  const searching = query.trim().length > 0;
+  const result = useMemo(() => searchCatalogue(query), [query]);
+
+  /* The search lives in the address, so Back returns to the same results. */
+  useEffect(() => {
+    const saved = new URLSearchParams(window.location.search).get("q");
+    if (saved) setQuery(saved.slice(0, MAX_QUERY));
+  }, []);
+  const search = (text: string) => {
+    setQuery(text);
+    const url = new URL(window.location.href);
+    if (text.trim()) url.searchParams.set("q", text);
+    else url.searchParams.delete("q");
+    window.history.replaceState(null, "", url);
+  };
 
   /* Mark the shelf being looked at, and keep its name in view on phones. */
   useEffect(() => {
@@ -66,28 +78,29 @@ export function Catalogue() {
             id="catalogue-search"
             type="search"
             value={query}
-            maxLength={60}
+            maxLength={MAX_QUERY}
             autoComplete="off"
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => search(event.target.value)}
             placeholder="Dome camera, boom barrier, IP phone"
             className="h-13 w-full rounded-control border border-transparent bg-paper pl-12 pr-4 text-base text-ink placeholder:text-ink-3"
           />
         </div>
         <p role="status" className="mt-3 min-h-6 text-white/80">
-          {searching &&
-            (results.length
-              ? `${results.length} ${results.length === 1 ? "product" : "products"} found`
-              : "Nothing matches. Try a shorter word, or ask us for it by phone.")}
+          {searching && summary(result)}
         </p>
       </PageHero>
 
       {searching ? (
         <Container className="min-h-96 py-12">
-          <ProductGrid products={results} />
+          {result.products.length > 0 ? (
+            <ProductGrid products={result.products} />
+          ) : (
+            <NoResults result={result} onPick={() => search("")} />
+          )}
         </Container>
       ) : (
         <>
-          <nav aria-label="Departments" className="sticky top-18 z-30 border-b bg-paper">
+          <nav aria-label="Departments" className="sticky top-16 z-30 lg:top-18 border-b bg-paper">
             <Container className="max-sm:px-0">
               <ul ref={barRef} className="shelf relative flex gap-6 overflow-x-auto max-sm:px-5 lg:justify-between lg:gap-4">
                 {shelves.map(({ slug, short }) => (
@@ -129,5 +142,68 @@ export function Catalogue() {
         </>
       )}
     </>
+  );
+}
+
+function summary({ products: found, brand, instead }: SearchResult) {
+  if (!found.length)
+    return brand ? `We supply ${brand.name}. Products are listed by type, not by brand.` : "Nothing matches that word.";
+  const count = `${found.length} ${found.length === 1 ? "product" : "products"}`;
+  return [
+    instead ? `${count} for “${instead}”` : `${count} found`,
+    brand && `Ask us which ${brand.name} models fit.`,
+  ]
+    .filter(Boolean)
+    .join(". ");
+}
+
+/** A way on from a search that finds nothing, or only a brand name. */
+function NoResults({ result: { brand }, onPick }: { result: SearchResult; onPick: () => void }) {
+  return (
+    <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 className="text-section leading-tight tracking-[-0.015em]">
+          {brand ? `Ask us about ${brand.name}` : "We may still have it"}
+        </h2>
+        <p className="mt-3 max-w-xl text-ink-2">
+          {brand
+            ? "Tell us what it is for and how many you need, and we will suggest models."
+            : "Not everything we can supply is listed. Tell us what you are looking for."}
+        </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <ButtonLink href={brand ? `/contact?brand=${brand.slug}#enquiry` : "/contact#enquiry"}>
+            {brand ? "Ask for a quote" : "Write to us"}
+          </ButtonLink>
+          <ButtonLink href={contact.whatsappHref} variant="outline">
+            <MessageCircle className="size-5" strokeWidth={1.5} aria-hidden />
+            WhatsApp
+          </ButtonLink>
+          <ButtonLink href={contact.phoneHref} variant="outline" className="tabular-nums">
+            <Phone className="size-5" strokeWidth={1.5} aria-hidden />
+            {contact.phone}
+          </ButtonLink>
+        </div>
+      </div>
+      <div>
+        <h2 className="text-xl leading-tight">Or look along a shelf</h2>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {shelves.map(({ slug, short }) => (
+            <li key={slug}>
+              <a
+                href={`#${slug}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onPick();
+                  requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(slug)?.scrollIntoView()));
+                }}
+                className="inline-flex min-h-11 items-center rounded-control border px-4 font-medium transition-colors hover:border-navy hover:text-navy"
+              >
+                {short}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }

@@ -33,7 +33,7 @@ export default function ClientsPage() {
           </p>
           <p>If you want to know whether we have handled a site like yours, ask us.</p>
         </div>
-        <ButtonLink href="/contact?intent=references" className="mt-6">
+        <ButtonLink href="/contact?intent=references#enquiry" className="mt-6">
           Ask about similar work
         </ButtonLink>
       </Section>

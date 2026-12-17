@@ -18,7 +18,7 @@ export function SiteFooter() {
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3 lg:flex">
-            <ButtonLink href="/contact?intent=survey" variant="invert">
+            <ButtonLink href="/contact?intent=survey#enquiry" variant="invert">
               Request a survey
             </ButtonLink>
             <ButtonLink href={contact.phoneHref} variant="outline-invert">
